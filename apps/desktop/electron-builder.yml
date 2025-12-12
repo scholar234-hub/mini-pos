@@ -1,5 +1,6 @@
 appId: com.electron.app
 productName: pos-terminal
+electronVersion: 39.2.6
 directories:
   buildResources: build
 files:

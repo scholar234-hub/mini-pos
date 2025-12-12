@@ -1,13 +1,12 @@
-import Versions from './components/Versions'
-import electronLogo from './assets/electron.svg'
 
 function App(): React.JSX.Element {
-  const ipcHandle = (): void => window.electron.ipcRenderer.send('ping')
 
   return (
     <>
-      <img alt="logo" className="logo" src={electronLogo} />
-      <div className="creator">Powered by electron-vite</div>
+      <div className="mt-6 text-blue-600 font-semibold">Powered by electron-vite</div>
+      <div className="mt-4 rounded-lg border border-dashed border-emerald-500 bg-emerald-50 p-4 text-emerald-700">
+        Tailwind check: this box should be green with dashed border.
+      </div>
       <div className="text">
         Build an Electron app with <span className="react">React</span>
         &nbsp;and <span className="ts">TypeScript</span>
@@ -21,13 +20,8 @@ function App(): React.JSX.Element {
             Documentation
           </a>
         </div>
-        <div className="action">
-          <a target="_blank" rel="noreferrer" onClick={ipcHandle}>
-            Send IPC
-          </a>
-        </div>
+  
       </div>
-      <Versions></Versions>
     </>
   )
 }

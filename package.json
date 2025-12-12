@@ -1,5 +1,5 @@
 {
-  "name": "POS",
+  "name": "pso-root",
   "private": true,
   "scripts": {
     "build": "turbo run build",
