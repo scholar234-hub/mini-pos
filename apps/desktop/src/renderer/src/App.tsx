@@ -10,7 +10,9 @@ import {
 import CssBaseline from "@mui/material/CssBaseline";
 import GlobalStyles from "@mui/material/GlobalStyles";
 import { ThemeProvider } from "@mui/material/styles";
-
+import { i18nProvider } from "../providers/LanguageProvider";
+import SideBar from "@components/SideBar";
+import Sample from "../pages/Sample";
 const API_URL = "https://api.fake-rest.refine.dev";
 
 export default function App() {
@@ -23,6 +25,7 @@ export default function App() {
           <Refine
             dataProvider={dataProvider(API_URL)}
             routerProvider={routerProvider}
+            i18nProvider={i18nProvider}
             resources={[
               {
                 name: "samples",
@@ -31,15 +34,16 @@ export default function App() {
             ]}
           >
             <Routes>
-              <Route
-                element={
-                  <ThemedLayout>
+              <Route element={
+                  <ThemedLayout
+                  Sider={SideBar}
+                  >
                     <Outlet />
                   </ThemedLayout>
                 }
               >
                 <Route index element={<NavigateToResource resource="samples" />} />
-                <Route path="/samples" element={<div>Samples page</div>} />
+                <Route path="/samples" element={<Sample/>} />
               </Route>
             </Routes>
           </Refine>

@@ -36,7 +36,8 @@
     "@tailwindcss/vite": "^4.1.18",
     "clsx": "^2.1.1",
     "electron-updater": "^6.3.9",
-    "tailwindcss": "^4.1.18"
+    "tailwindcss": "^4.1.18",
+    "@pos/i18n": "workspace:*"
   },
   "devDependencies": {
     "@electron-toolkit/eslint-config-prettier": "^3.0.0",
