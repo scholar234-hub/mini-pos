@@ -48,7 +48,7 @@ const Sidebar = () => {
         {/* Compact Logo - 48px height */}
         <Box className="h-12 flex items-center px-3 border-b border-gray-200">
           <div className="flex items-center gap-2">
-            <div className="w-6 h-6 bg-red-600 rounded flex items-center justify-center">
+            <div className="w-6 h-6 bg-blue-600 rounded flex items-center justify-center">
               <StoreIcon className="text-base text-white" />
             </div>
             <span className="text-sm font-semibold text-gray-900">POS Refine</span>
@@ -77,7 +77,7 @@ const Sidebar = () => {
                 <Box className={`w-1 h-5 rounded-full ${isActive ? 'bg-white opacity-80' : 'bg-transparent'}`} />
 
                 <ListItemIcon className="min-w-0">
-                  <Icon className="text-lg" />
+                  <Icon className={`text-lg ${isActive ? 'text-white' : 'text-gray-700'}`} />
                 </ListItemIcon>
 
                 <ListItemText
