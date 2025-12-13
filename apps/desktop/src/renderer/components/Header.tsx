@@ -6,7 +6,7 @@ import LanguageSwitcher from './LanguageSwitcher';
 const Header = () => {
   return (
     <Box
-      className="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-8 shrink-0"
+      className="h-14 bg-white border-b border-gray-200 flex items-center justify-between px-8 shrink-0"
     >
       {/* Left: Title */}
       <div className="flex flex-col">
