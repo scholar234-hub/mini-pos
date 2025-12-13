@@ -1,43 +1,44 @@
-// LanguageSwitcher.tsx - Simple Toggle Button (No Dropdown)
-import { FormControl, Select, MenuItem } from '@mui/material'
-import { useTranslation } from '@refinedev/core'
-import { useState } from 'react'
+// LanguageSwitcher.tsx - Modern Button Toggle (Your Logic Preserved)
+import React from 'react';
+import { Button, Box } from '@mui/material';
+import { useTranslation } from '@refinedev/core';
+import { useState } from 'react';
+
+// Optional: Import flags if you want visual icons (or use emojis below)
+import enFlag from '../../../resources/en-flag.svg';
+import mmFlag from '../../../resources/mm-flag.svg';
 
 const LanguageSwitcher = () => {
-  const { changeLocale, getLocale } = useTranslation()
-  const [locale, setLocale] = useState(getLocale())
+  const { changeLocale, getLocale } = useTranslation();
+  const [locale, setLocale] = useState(getLocale());
 
   const handleChange = async (value: string) => {
-    await changeLocale(value)
-    setLocale(value)
-  }
+    await changeLocale(value);
+    setLocale(value);
+  };
+
+  const isEnglish = locale === 'en';
 
   return (
-    <FormControl size="small">
-      <Select
-        value={locale}
-        onChange={(e) => handleChange(e.target.value as string)}
-        className="hover:bg-gray-100 rounded-md transition-colors cursor-pointer"
-        sx={{
-          '& .MuiSelect-select': {
-            py: 1,
-            px: 2,
-            borderRadius: '6px',
-            fontSize: '13px',
-            fontWeight: 500,
-            color: '#475569',
-            minHeight: 'unset'
-          },
-          '& fieldset': { border: 'none' }
-        }}
-        MenuProps={{
-          PaperProps: { className: 'mt-1 rounded-md shadow-lg' },
-        }}
-      >
-        <MenuItem value="en">English</MenuItem>
-        <MenuItem value="mm">Myanmar</MenuItem>
-      </Select>
-    </FormControl>
+    <Button
+      onClick={() => handleChange(isEnglish ? 'mm' : 'en')}
+      sx={{
+        minWidth: 'auto',
+        padding: '6px 10px',
+        borderRadius: '3px',                    // modern pill shape
+        textTransform: 'none',
+        fontWeight: 600,
+        color: '#1e293b',                        // slate-800
+        backgroundColor: '#f1f5f9',              // subtle slate-100 b
+        transition: 'all 0.2s ease',
+        '&:active': {
+          transform: 'translateY(1px)',
+        },
+      }}
+    >
+        <img src={isEnglish ? enFlag : mmFlag} alt="" className="w-5 h-5 rounded-sm" />
+
+    </Button>
   );
 };
 
