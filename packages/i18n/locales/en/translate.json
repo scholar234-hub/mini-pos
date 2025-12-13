@@ -1,0 +1,21 @@
+{
+  "header": {
+    "title": "Dashboard",
+    "subtitle": "Store Overview"
+  },
+  "sidebar": {
+    "dashboard": "Dashboard",
+    "products": "Products",
+    "purchase_orders": "Purchase Orders",
+    "shipments": "Shipments",
+    "reports": "Reports",
+    "settings": "Settings",
+    "logout": "Logout"
+  },
+  "status": {
+    "cash_drawer_open": "Cash Drawer Open"
+  },
+  "language": {
+    "label": "English"
+  }
+}

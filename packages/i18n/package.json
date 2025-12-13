@@ -3,9 +3,11 @@
   "version": "1.0.0",
   "description": "Shared i18n configuration",
   "type": "module",
+  "types": "./i18next.d.ts",
   "exports": {
     ".": "./i18n.ts",
-    "./i18n": "./i18n.ts"
+    "./i18n": "./i18n.ts",
+    "./i18n.keys": "./i18n.keys.ts"
   },
   "sideEffects": false,
   "scripts": {

@@ -1,6 +1,7 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
+import {i18n_resources} from "./locales/index"
 
 i18n
   // detect user language
@@ -18,20 +19,8 @@ i18n
     interpolation: {
       escapeValue: false, // not needed for react as it escapes by default
     },
-    resources: {
-      en: {
-        translation: {
-          hello: 'Hello',
-          welcome: 'Welcome'
-        }
-      },
-      mm: {
-        translation: {
-          hello: 'မင်္ဂလာပါ',
-          welcome: 'ကြိုဆိုပါတယ်'
-        }
-      },
-    },
+    resources : 
+i18n_resources
   });
 
 export default i18n;
