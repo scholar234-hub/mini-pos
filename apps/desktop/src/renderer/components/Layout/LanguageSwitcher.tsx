@@ -1,11 +1,11 @@
 // LanguageSwitcher.tsx - Modern Button Toggle (Your Logic Preserved)
-import { Button, Box } from '@mui/material';
+import { Button } from '@mui/material';
 import { useTranslation } from '@refinedev/core';
 import { useState } from 'react';
 
 // Optional: Import flags if you want visual icons (or use emojis below)
-import enFlag from '../../../resources/en-flag.svg';
-import mmFlag from '../../../resources/mm-flag.svg';
+import enFlag from '../../src/assets/en-flag.svg';
+import mmFlag from '../../src/assets/mm-flag.svg';
 
 const LanguageSwitcher = () => {
   const { changeLocale, getLocale } = useTranslation();

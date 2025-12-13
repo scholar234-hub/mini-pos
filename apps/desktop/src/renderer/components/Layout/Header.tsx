@@ -1,20 +1,13 @@
 // Header.tsx - Matching Your Design Exactly
 import { CheckCircle } from '@mui/icons-material';
-import { Box, Typography } from '@mui/material';
+import { Box } from '@mui/material';
 import LanguageSwitcher from './LanguageSwitcher';
 
 const Header = () => {
   return (
     <Box
-      className="h-14 bg-white border-b border-gray-200 flex items-center justify-between px-8 shrink-0"
+      className="h-14 bg-white border-b border-gray-200 flex items-center justify-end px-8 shrink-0"
     >
-      {/* Left: Title */}
-      <div className="flex flex-col">
-        <Typography variant="h6" className="text-lg font-semibold text-gray-900 m-0">
-          Dashboard
-        </Typography>
-        <span className="text-sm text-gray-500">Store Overview</span>
-      </div>
 
       {/* Right: Actions */}
       <div className="flex items-center gap-4">

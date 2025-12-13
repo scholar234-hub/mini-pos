@@ -18,17 +18,20 @@ import {
   Store as StoreIcon,
 } from '@mui/icons-material';
 import { useTranslation } from '@refinedev/core';
+import { useNavigate, useLocation } from 'react-router';
 
 const drawerWidth = 192;
 const Sidebar = () => {
   const { translate: t } = useTranslation();
+  const navigate = useNavigate();
+  const location = useLocation();
   const navItems = [
-    { text: t('sidebar.dashboard'), icon: DashboardIcon, active: true },
-    { text: t('sidebar.products'), icon: InventoryIcon },
-    { text: t('sidebar.purchase_orders'), icon: ChecklistIcon },
-    { text: t('sidebar.shipments'), icon: LocalShippingIcon },
-    { text: t('sidebar.reports'), icon: BarChartIcon },
-    { text: t('sidebar.settings'), icon: SettingsIcon },
+    { text: t('sidebar.dashboard'), icon: DashboardIcon, active: true, path: '/dashboard' },
+    { text: t('sidebar.products'), icon: InventoryIcon, path: '/products' },
+    { text: t('sidebar.purchase_orders'), icon: ChecklistIcon, path: '/purchase-orders' },
+    { text: t('sidebar.shipments'), icon: LocalShippingIcon, path: '/shipments' },
+    { text: t('sidebar.reports'), icon: BarChartIcon, path: '/reports' },
+    { text: t('sidebar.settings'), icon: SettingsIcon, path: '/settings' },
   ];
 
   return (
@@ -60,14 +63,15 @@ const Sidebar = () => {
         <List className="flex-1 py-1">
           {navItems.map((item) => {
             const Icon = item.icon;
-            const isActive = item.active;
+            const isActive = location.pathname.startsWith(item.path);
 
             return (
               <ListItemButton
                 key={item.text}
                 selected={isActive}
+                onClick={() => navigate(item.path)}
                 className={`
-                  mx-2 mb-0.5 py-1 rounded-md gap-2 px-2 justify-start
+                  mx-1 mb-0.5 py-1 rounded-sm gap-1 px-1 justify-start
                   ${isActive 
                     ? 'bg-blue-600 text-white hover:bg-blue-700' 
                     : 'text-gray-700 hover:bg-gray-100'
@@ -77,13 +81,13 @@ const Sidebar = () => {
                 {/* Left accent bar */}
                 <Box className={`w-1 h-4 rounded-full ${isActive ? 'bg-white opacity-80' : 'bg-transparent'}`} />
 
-                <ListItemIcon className="min-w-0 mr-2">
+                <ListItemIcon className="min-w-0 ml-2 mr-2">
                   <Icon className={`text-base ${isActive ? 'text-white' : 'text-gray-700'}`} />
                 </ListItemIcon>
 
                 <ListItemText
                   primary={item.text}
-                  primaryTypographyProps={{ sx: { fontSize: 12, lineHeight: 1.2, fontWeight: 500 } }}
+                  primaryTypographyProps={{ sx: { fontSize: 13, lineHeight: 1.25, fontWeight: 500 } }}
                 />
               </ListItemButton>
             );
@@ -92,14 +96,14 @@ const Sidebar = () => {
 
         {/* Logout at bottom */}
         <Box className="border-t border-gray-200 p-1">
-          <ListItemButton className="mx-2 py-1 rounded-md gap-2 px-2 justify-start text-red-600 hover:bg-red-50">
+          <ListItemButton className="mx-1 py-1 rounded-md gap-2 px-1 justify-start text-red-600 hover:bg-red-50">
             <Box className="w-1 h-4 rounded-full" />
             <ListItemIcon className="min-w-0 mr-2 text-red-600">
               <LogoutIcon className="text-base" />
             </ListItemIcon>
             <ListItemText
               primary={t('sidebar.logout')}
-              primaryTypographyProps={{ sx: { fontSize: 12, lineHeight: 1.2, fontWeight: 500 } }}
+              primaryTypographyProps={{ sx: { fontSize: 13, lineHeight: 1.25, fontWeight: 500 } }}
             />
           </ListItemButton>
         </Box>
