@@ -6,7 +6,7 @@ const Sample = () => {
   return (
     <Box className='p-10 mt-20'>
         <Typography variant='h6'>
-            {t('welcome')}
+          {t('header.subtitle')}
         </Typography>
     </Box>
   )
