@@ -2,6 +2,14 @@ import { app, shell, BrowserWindow, ipcMain } from 'electron'
 import { join } from 'path'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
 import icon from '../../resources/icon.png?asset'
+import Database from 'better-sqlite3'
+
+let db: Database.Database | null = null
+function initDatabase() {
+  const dbFile = join(app.getPath('userData'), 'pos.sqlite')
+  db = new Database(dbFile)
+  db.pragma('journal_mode = WAL')
+}
 
 function createWindow(): void {
   // Create the browser window.
@@ -51,6 +59,8 @@ app.whenReady().then(() => {
 
   // IPC test
   ipcMain.on('ping', () => console.log('pong'))
+
+  initDatabase()
 
   createWindow()
 
