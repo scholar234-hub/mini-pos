@@ -1,7 +1,7 @@
 // Refine core and i18n provider types
 import { I18nProvider, Refine } from '@refinedev/core'
 // Simple REST data provider for demo API
-import dataProvider from '@refinedev/simple-rest'
+import { electronDataProvider } from './lib/dataProvider'
 // React Router integration for Refine
 import routerProvider, { NavigateToResource } from '@refinedev/react-router'
 // Standard React Router primitives
@@ -11,8 +11,6 @@ import { ThemedLayout, RefineSnackbarProvider } from '@refinedev/mui'
 // App pages and layout components
 import SideBar from '@components/Layout/SideBar'
 import Header from '@components/Layout/Header'
-// Demo API endpoint
-const API_URL = 'https://api.fake-rest.refine.dev'
 // Use i18next instance for Refine i18n provider wiring
 import { useTranslation as useI18Next } from 'react-i18next'
 import DashboardPage from '../pages/dashboard'
@@ -39,16 +37,17 @@ export default function App() {
       <RefineSnackbarProvider>
         <Refine
           // Data fetching configuration
-          dataProvider={dataProvider(API_URL)}
+          dataProvider={electronDataProvider}
           // Router integration
           routerProvider={routerProvider}
           // Global i18n provider (translate/changeLocale/getLocale)
           i18nProvider={i18nProvider}
+          options={{ disableTelemetry: true }}
           // Registered resources for routing and navigation
           resources={[
             {
-              name: 'samples',
-              list: '/samples'
+              name: 'materials',
+              list: '/products'
             }
           ]}
         >

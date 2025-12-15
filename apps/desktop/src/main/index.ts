@@ -1,14 +1,19 @@
+import 'reflect-metadata'
 import { app, shell, BrowserWindow, ipcMain } from 'electron'
 import { join } from 'path'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
 import icon from '../../resources/icon.png?asset'
-import Database from 'better-sqlite3'
-
-let db: Database.Database | null = null
-function initDatabase() {
-  const dbFile = join(app.getPath('userData'), 'pos.sqlite')
-  db = new Database(dbFile)
-  db.pragma('journal_mode = WAL')
+import { DataSource } from 'typeorm'
+import { createDataSource } from './db/data-source'
+import { seedFromJson } from './db/seeder'
+import { listMaterials, createMaterial, getMaterial } from './services/materialService'
+ 
+export let AppDataSource: DataSource
+export const getDataSource = (): DataSource => {
+  if (!AppDataSource || !AppDataSource.isInitialized) {
+    throw new Error('Data source not initialized')
+  }
+  return AppDataSource
 }
 
 function createWindow(): void {
@@ -46,7 +51,7 @@ function createWindow(): void {
 // This method will be called when Electron has finished
 // initialization and is ready to create browser windows.
 // Some APIs can only be used after this event occurs.
-app.whenReady().then(() => {
+app.whenReady().then(async () => {
   // Set app user model id for windows
   electronApp.setAppUserModelId('com.electron')
 
@@ -59,11 +64,29 @@ app.whenReady().then(() => {
 
   // IPC test
   ipcMain.on('ping', () => console.log('pong'))
+  ipcMain.handle('materials:list', async () => {
+    return listMaterials()
+  })
+  ipcMain.handle('materials:getOne', async (_event, id: string) => {
+    return getMaterial(id)
+  })
+  ipcMain.handle('materials:create', async (_event, payload) => {
+    return createMaterial(payload)
+  })
 
-  initDatabase()
-
-  createWindow()
-
+  try {
+    if (!AppDataSource || !AppDataSource.isInitialized) {
+      AppDataSource = createDataSource(join(app.getPath('userData'), 'pos.sqlite'))
+      await AppDataSource.initialize()
+      await AppDataSource.synchronize()
+      await AppDataSource.runMigrations()
+      await seedFromJson(AppDataSource)
+      console.log('DB initialized')
+    }
+    createWindow()
+  } catch (err) {
+    console.error('DB init failed', err)
+  }
   app.on('activate', function () {
     // On macOS it's common to re-create a window in the app when the
     // dock icon is clicked and there are no other windows open.
@@ -74,7 +97,8 @@ app.whenReady().then(() => {
 // Quit when all windows are closed, except on macOS. There, it's common
 // for applications and their menu bar to stay active until the user quits
 // explicitly with Cmd + Q.
-app.on('window-all-closed', () => {
+app.on('window-all-closed', async () => {
+  if (AppDataSource && AppDataSource.isInitialized) await AppDataSource.destroy()
   if (process.platform !== 'darwin') {
     app.quit()
   }
