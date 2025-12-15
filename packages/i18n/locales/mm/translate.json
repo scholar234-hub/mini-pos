@@ -17,5 +17,11 @@
   },
   "language": {
     "label": "မြန်မာ"
+  },
+  "materials": {
+    "materials": "ကုန်ပစ္စည်းများ",
+    "titles": {
+      "list": "ကုန်ပစ္စည်းများ"
+    }
   }
 }

@@ -33,4 +33,14 @@ export type TranslationKeys = {
   language: {
     label: string;
   };
+  
+  /**
+   * Resource-specific labels for Materials
+   */
+  materials?: {
+    materials?: string;
+    titles?: {
+      list?: string;
+    };
+  };
 };

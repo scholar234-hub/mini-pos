@@ -1,6 +1,5 @@
 import { z } from 'zod';
 import { PurchaseStatusEnum } from './enum';
-
 // --- Purchase (Weigh & Buy) ---
 
 // Defines a single item bought in a purchase transaction

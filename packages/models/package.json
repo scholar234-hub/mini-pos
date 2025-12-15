@@ -7,7 +7,12 @@
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "exports": {
-    "./zod-schema": "./zod/model"
+    ".": "./index.ts",
+    "./material": "./material.ts",
+    "./purchase": "./purchase.ts",
+    "./shipment": "./shipment.ts",
+    "./enum": "./enum.ts",
+    "./prcing": "./prcing.ts"
   },
   "keywords": [],
   "author": "",

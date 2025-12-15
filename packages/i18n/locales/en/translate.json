@@ -17,5 +17,11 @@
   },
   "language": {
     "label": "English"
+  },
+  "materials": {
+    "materials": "Materials",
+    "titles": {
+      "list": "Materials"
+    }
   }
 }

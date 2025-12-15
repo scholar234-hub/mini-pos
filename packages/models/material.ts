@@ -9,6 +9,6 @@ export const MaterialSchema = z.object({
   sku: z.string().max(20).optional(),
   unit: MaterialUnitEnum, // e.g., 'kg', 'piece'
   // Foreign Key: Links this material to a category for reporting
-  categoryId: z.string(), 
+  categoryId: z.uuidv7(), 
 });
 export type Material = z.infer<typeof MaterialSchema>;
