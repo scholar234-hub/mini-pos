@@ -6,7 +6,7 @@ import LanguageSwitcher from './LanguageSwitcher';
 const Header = () => {
   return (
     <Box
-      className="h-14 bg-white border-b border-gray-200 flex items-center justify-end px-8 shrink-0"
+      className="sticky top-0 z-10 h-14 bg-white border-b border-gray-200 flex items-center justify-end px-8 shrink-0"
     >
 
       {/* Right: Actions */}

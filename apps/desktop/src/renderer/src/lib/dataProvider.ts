@@ -6,11 +6,12 @@ function ipcInvoke<T = any>(channel: string, payload?: any): Promise<T> {
 }
 
 export const electronDataProvider: DataProvider = {
-  getList: async ({ resource }) => {
+  getList: async ({ resource, filters, pagination, sorters, meta }) => {
     switch (resource) {
       case 'materials': {
-        const data = await ipcInvoke('materials:list')
-        return { data, total: Array.isArray(data) ? data.length : 0 }
+        const payload = { filters, pagination, sorters, meta }
+        const { data, total } = await ipcInvoke('materials:list', payload)
+        return { data, total: total ?? (Array.isArray(data) ? data.length : 0) }
       }
       default:
         throw new Error(`Resource not supported: ${resource}`)
