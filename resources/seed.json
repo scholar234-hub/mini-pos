@@ -2,346 +2,352 @@
   "materialCategories": [
     {
       "name": "သတ္တု",
-      "description": "သံ၊ ခဲ နှင့် ယေဘူယျ သတ္တုပစ္စည်းများ"
+      "description": "သံ၊ ခဲ နှင့် ယေဘူယျ သတ္တုပစ္စည်းများ",
+      "skuPrefix": "MET"
     },
     {
       "name": "ကြေးနီ",
-      "description": "ကြေးနီအမျိုးအစားစုံနှင့် ခေါင်းပြားများ"
+      "description": "ကြေးနီအမျိုးအစားစုံနှင့် ခေါင်းပြားများ",
+      "skuPrefix": "CUP"
     },
     {
       "name": "ပလပ်စတစ်",
-      "description": "ပိုက်၊ ပုလင်း၊ ပိန္နဲ၊ ပိုက်ပျော့ နှင့် ဖော့များ"
+      "description": "ပိုက်၊ ပုလင်း၊ ပိန္နဲ၊ ပိုက်ပျော့ နှင့် ဖော့များ",
+      "skuPrefix": "PLA"
     },
     {
       "name": "အီလက်ထရောနစ်",
-      "description": "ဘုတ်ပြား၊ ဝါယာ၊ ဘက်ထရီ၊ ကွန်ပျူတာ အစိတ်အပိုင်းများ"
+      "description": "ဘုတ်ပြား၊ ဝါယာ၊ ဘက်ထရီ၊ ကွန်ပျူတာ အစိတ်အပိုင်းများ",
+      "skuPrefix": "ELE"
     },
     {
       "name": "စက္ကူ",
-      "description": "ဂျာနယ်၊ စာအုပ်၊ ကာဘို၊ စက္ကူပွ"
+      "description": "ဂျာနယ်၊ စာအုပ်၊ ကာဘို၊ စက္ကူပွ",
+      "skuPrefix": "PAP"
     },
     {
       "name": "သစ်သား",
-      "description": null
+      "description": "သစ်သား၊ အထပ်သား",
+      "skuPrefix": "WOO"
     }
   ],
   "materials": [
     {
       "name": "သံချောင်း",
       "unit": "kg",
-      "sku": "STL-ROD",
+      "sku": "MET-001",
       "category": "သတ္တု"
     },
     {
       "name": "သံတူ",
       "unit": "kg",
-      "sku": "MTL-T",
+      "sku": "MET-002",
       "category": "သတ္တု"
     },
     {
       "name": "သံပုံး",
       "unit": "kg",
-      "sku": "MTL-CAN",
+      "sku": "MET-003",
       "category": "သတ္တု"
     },
     {
       "name": "အိုး/အိုးကြမ်း",
       "unit": "kg",
-      "sku": "MTL-POT",
+      "sku": "MET-004",
       "category": "သတ္တု"
     },
     {
       "name": "အိုးခြောက်",
       "unit": "kg",
-      "sku": "MTL-DRY",
+      "sku": "MET-005",
       "category": "သတ္တု"
     },
     {
       "name": "စက်ဘီး (အလုံး)",
       "unit": "piece",
-      "sku": "BYC-01",
+      "sku": "MET-006",
       "category": "သတ္တု"
     },
     {
       "name": "ခဲဘုတ်",
       "unit": "kg",
-      "sku": "LD-PLT",
+      "sku": "MET-007",
       "category": "သတ္တု"
     },
     {
       "name": "အလူမီနီယမ်/သံသန့်",
       "unit": "kg",
-      "sku": "MTL-ALU",
+      "sku": "MET-008",
       "category": "သတ္တု"
     },
     {
       "name": "ဗီအီး ၃ ချောင်း",
       "unit": "kg",
-      "sku": "MTL-VE3",
+      "sku": "MET-009",
       "category": "သတ္တု"
     },
     {
       "name": "ချတံ",
       "unit": "kg",
-      "sku": "MTL-KEY",
+      "sku": "MET-010",
       "category": "သတ္တု"
     },
     {
       "name": "သံတိုင်ကီ",
       "unit": "kg",
-      "sku": "MTL-TNK",
+      "sku": "MET-011",
       "category": "သတ္တု"
     },
     {
       "name": "ကလပ်",
       "unit": "kg",
-      "sku": "MTL-CLIP",
+      "sku": "MET-012",
       "category": "သတ္တု"
     },
     {
       "name": "ကြေးနီ (ယေဘူယျ)",
       "unit": "kg",
-      "sku": "CUP-GEN",
+      "sku": "CUP-001",
       "category": "ကြေးနီ"
     },
     {
       "name": "ခေါင်းပြားကြီး",
       "unit": "kg",
-      "sku": "CUP-FLT-L",
+      "sku": "CUP-002",
       "category": "ကြေးနီ"
     },
     {
       "name": "ခေါင်းပြားလတ်",
       "unit": "kg",
-      "sku": "CUP-FLT-M",
+      "sku": "CUP-003",
       "category": "ကြေးနီ"
     },
     {
       "name": "ခေါင်းပြားသေး",
       "unit": "kg",
-      "sku": "CUP-FLT-S",
+      "sku": "CUP-004",
       "category": "ကြေးနီ"
     },
     {
       "name": "မာကြီး",
       "unit": "kg",
-      "sku": "CUP-HRD-L",
+      "sku": "CUP-005",
       "category": "ကြေးနီ"
     },
     {
       "name": "မာလတ်",
       "unit": "kg",
-      "sku": "CUP-HRD-M",
+      "sku": "CUP-006",
       "category": "ကြေးနီ"
     },
     {
       "name": "တွတ် (ကြေးနီဝါယာ)",
       "unit": "kg",
-      "sku": "CUP-WIRE",
+      "sku": "CUP-007",
       "category": "ကြေးနီ"
     },
     {
       "name": "ပိန်း (ကြေးနီကွိုင်)",
       "unit": "kg",
-      "sku": "CUP-COIL",
+      "sku": "CUP-008",
       "category": "ကြေးနီ"
     },
     {
       "name": "တန်ခေါင် (အိုး)",
       "unit": "kg",
-      "sku": "CUP-POT",
+      "sku": "CUP-009",
       "category": "ကြေးနီ"
     },
     {
       "name": "ဗျစ်",
       "unit": "kg",
-      "sku": "CUP-WIR2",
+      "sku": "CUP-010",
       "category": "ကြေးနီ"
     },
     {
       "name": "စို့",
       "unit": "kg",
-      "sku": "CUP-GRADE",
+      "sku": "CUP-011",
       "category": "ကြေးနီ"
     },
     {
       "name": "PVC ပိုက်",
       "unit": "m",
-      "sku": "PVC-PIPE",
+      "sku": "PLA-001",
       "category": "ပလပ်စတစ်"
     },
     {
       "name": "ပုလင်းကြည်",
       "unit": "kg",
-      "sku": "PLS-CLR",
+      "sku": "PLA-002",
       "category": "ပလပ်စတစ်"
     },
     {
       "name": "ပုလင်းစိမ်း",
       "unit": "kg",
-      "sku": "PLS-GRN",
+      "sku": "PLA-003",
       "category": "ပလပ်စတစ်"
     },
     {
       "name": "ပိုက်ပျော့",
       "unit": "m",
-      "sku": "PLS-PIP",
+      "sku": "PLA-004",
       "category": "ပလပ်စတစ်"
     },
     {
       "name": "ပိန္နဲ",
       "unit": "kg",
-      "sku": "PLS-GEN",
+      "sku": "PLA-005",
       "category": "ပလပ်စတစ်"
     },
     {
       "name": "မုန့်အိတ်",
       "unit": "kg",
-      "sku": "PLS-BAG",
+      "sku": "PLA-006",
       "category": "ပလပ်စတစ်"
     },
     {
       "name": "ဖော့စံပီ",
       "unit": "kg",
-      "sku": "PLS-FOAM1",
+      "sku": "PLA-007",
       "category": "ပလပ်စတစ်"
     },
     {
       "name": "ဖော့စက္ကူ",
       "unit": "kg",
-      "sku": "PLS-FOAM2",
+      "sku": "PLA-008",
       "category": "ပလပ်စတစ်"
     },
     {
       "name": "ကွန်ပျူတာ (အလုံး)",
       "unit": "piece",
-      "sku": "ELC-PC",
+      "sku": "ELE-001",
       "category": "အီလက်ထရောနစ်"
     },
     {
       "name": "စလောင်း",
       "unit": "piece",
-      "sku": "ELC-SAT",
+      "sku": "ELE-002",
       "category": "အီလက်ထရောနစ်"
     },
     {
       "name": "ဘက်ထရီ",
       "unit": "kg",
-      "sku": "ELC-BAT",
+      "sku": "ELE-003",
       "category": "အီလက်ထရောနစ်"
     },
     {
       "name": "ကြိုးတို",
       "unit": "kg",
-      "sku": "ELC-SWR",
+      "sku": "ELE-004",
       "category": "အီလက်ထရောနစ်"
     },
     {
       "name": "စက်ကွိုင်",
       "unit": "kg",
-      "sku": "ELC-COIL",
+      "sku": "ELE-005",
       "category": "အီလက်ထရောနစ်"
     },
     {
       "name": "သံပတ်စက်ကွိုင်",
       "unit": "kg",
-      "sku": "ELC-ICOIL",
+      "sku": "ELE-006",
       "category": "အီလက်ထရောနစ်"
     },
     {
       "name": "CD",
       "unit": "piece",
-      "sku": "ELC-CD",
+      "sku": "ELE-007",
       "category": "အီလက်ထရောနစ်"
     },
     {
       "name": "ဖြုတ်စ/ကွဲပြား (ဘုတ်)",
       "unit": "kg",
-      "sku": "ELC-BRD",
+      "sku": "ELE-008",
       "category": "အီလက်ထရောနစ်"
     },
     {
       "name": "DVD",
       "unit": "piece",
-      "sku": "ELC-DVD",
+      "sku": "ELE-009",
       "category": "အီလက်ထရောနစ်"
     },
     {
       "name": "ရှူးခြမ်း (အသေးစား)",
       "unit": "kg",
-      "sku": "ELC-SCRP",
+      "sku": "ELE-010",
       "category": "အီလက်ထရောနစ်"
     },
     {
       "name": "ရှူးသန့် (သန့်ရှင်းသော)",
       "unit": "kg",
-      "sku": "ELC-CLEAN",
+      "sku": "ELE-011",
       "category": "အီလက်ထရောနစ်"
     },
     {
       "name": "ဂျာနယ် A",
       "unit": "kg",
-      "sku": "PAP-JA",
+      "sku": "PAP-001",
       "category": "စက္ကူ"
     },
     {
       "name": "ဂျာနယ် B",
       "unit": "kg",
-      "sku": "PAP-JB",
+      "sku": "PAP-002",
       "category": "စက္ကူ"
     },
     {
       "name": "ဂျာနယ် C",
       "unit": "kg",
-      "sku": "PAP-JC",
+      "sku": "PAP-003",
       "category": "စက္ကူ"
     },
     {
       "name": "ဂျာနယ်/စာအုပ် (ရော)",
       "unit": "kg",
-      "sku": "PAP-JRN",
+      "sku": "PAP-004",
       "category": "စက္ကူ"
     },
     {
       "name": "ကာဘို (အထူ)",
       "unit": "kg",
-      "sku": "PAP-CBD",
+      "sku": "PAP-005",
       "category": "စက္ကူ"
     },
     {
       "name": "ပုံပါ (စက္ကူပွ)",
       "unit": "kg",
-      "sku": "PAP-PRT",
+      "sku": "PAP-006",
       "category": "စက္ကူ"
     },
     {
       "name": "ဆမ",
       "unit": "kg",
-      "sku": "PAP-SAM",
+      "sku": "PAP-007",
       "category": "စက္ကူ"
     },
     {
       "name": "ဒါတိုး",
       "unit": "kg",
-      "sku": "PAP-DAT",
+      "sku": "PAP-008",
       "category": "စက္ကူ"
     },
     {
       "name": "ပုဂ္ဂိုလ်",
       "unit": "kg",
-      "sku": "PAP-PUG",
+      "sku": "PAP-009",
       "category": "စက္ကူ"
     },
     {
       "name": "ကားအုံး",
       "unit": "kg",
-      "sku": "PAP-CAR",
+      "sku": "PAP-010",
       "category": "စက္ကူ"
     },
     {
       "name": "အထပ်သား",
       "unit": "piece",
-      "sku": "PLY-001",
+      "sku": "WOO-001",
       "category": "သစ်သား"
     }
   ]

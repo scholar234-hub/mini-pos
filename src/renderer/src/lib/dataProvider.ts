@@ -6,11 +6,17 @@ import type {
   GetOneParams,
   GetOneResponse,
   CreateParams,
-  CreateResponse
+  CreateResponse,
+  UpdateParams,
+  UpdateResponse,
+  DeleteOneParams,
+  DeleteOneResponse,
+  DeleteManyParams,
+  DeleteManyResponse
 } from '@refinedev/core'
 
-function ipcInvoke<T = unknown>(channel: string, payload?: unknown): Promise<T> {
-  return window.electron.ipcRenderer.invoke<T>(channel, payload as unknown)
+function ipcInvoke<T = unknown>(channel: string, ...args: unknown[]): Promise<T> {
+  return window.electron.ipcRenderer.invoke<T>(channel, ...args)
 }
 
 export const electronDataProvider: DataProvider = {
@@ -56,15 +62,48 @@ export const electronDataProvider: DataProvider = {
         throw new Error(`Resource not supported: ${resource}`)
     }
   },
-  update: async () => {
-    throw new Error('Not implemented')
+  update: async <TData extends BaseRecord = BaseRecord, TVariables = unknown>({
+    resource,
+    id,
+    variables
+  }: UpdateParams<TVariables>): Promise<UpdateResponse<TData>> => {
+    switch (resource) {
+      case 'materials': {
+        const data = await ipcInvoke<TData>('updateMaterial:edit', id, variables)
+        return { data }
+      }
+      default:
+        throw new Error(`Resource not supported: ${resource}`)
+    }
   },
-  deleteOne: async () => {
-    throw new Error('Not implemented')
+  deleteOne: async <TData extends BaseRecord = BaseRecord, TVariables = unknown>({
+    resource,
+    id
+  }: DeleteOneParams<TVariables>): Promise<DeleteOneResponse<TData>> => {
+    switch (resource) {
+      case 'materials': {
+        const data = await ipcInvoke<TData>('materials:deleteOne', id)
+        return { data }
+      }
+      default:
+        throw new Error(`Resource not supported: ${resource}`)
+    }
   },
   getApiUrl: () => '',
   getMany: async () => ({ data: [] }),
   createMany: async () => ({ data: [] }),
-  deleteMany: async () => ({ data: [] }),
+  deleteMany: async <TData extends BaseRecord = BaseRecord, TVariables = unknown>({
+    resource,
+    ids
+  }: DeleteManyParams<TVariables>): Promise<DeleteManyResponse<TData>> => {
+    switch (resource) {
+      case 'materials': {
+        const data = await ipcInvoke<TData[]>('materials:deleteMany', ids)
+        return { data }
+      }
+      default:
+        throw new Error(`Resource not supported: ${resource}`)
+    }
+  },
   updateMany: async () => ({ data: [] })
 }

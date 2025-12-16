@@ -46,7 +46,8 @@ export default function App(): React.ReactElement {
           resources={[
             {
               name: 'materials',
-              list: '/products'
+              list: '/products',
+              show: '/products/:id'
             },
             {
               name: 'material-category'

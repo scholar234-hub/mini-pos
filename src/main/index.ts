@@ -9,7 +9,10 @@ import {
   listMaterials,
   createMaterial,
   getMaterial,
-  listMaterialCategories
+  listMaterialCategories,
+  updateMaterial,
+  deleteSingleMaterial,
+  deleteManyMaterials
 } from './services/materialService'
 
 export let AppDataSource: DataSource
@@ -91,6 +94,15 @@ app.whenReady().then(async () => {
   })
   ipcMain.handle('material_category:list', async () => {
     return listMaterialCategories()
+  })
+  ipcMain.handle('updateMaterial:edit', async (_event, id, payload) => {
+    return updateMaterial(id, payload)
+  })
+  ipcMain.handle('materials:deleteOne', async (_event, id: string) => {
+    return deleteSingleMaterial(id)
+  })
+  ipcMain.handle('materials:deleteMany', async (_event, ids: string[]) => {
+    return deleteManyMaterials(ids)
   })
 
   console.log('Creating window after DB ready')

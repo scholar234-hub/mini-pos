@@ -40,7 +40,48 @@ export async function createMaterial(input: MaterialCreateInput): Promise<Materi
   return repo.save(entity)
 }
 
+export async function updateMaterial(
+  id: string,
+  input: Partial<MaterialCreateInput>
+): Promise<Material> {
+  // Validate request shape with Zod before writing to DB
+  const parsed = MaterialCreateSchema.parse(input)
+  const ds = getDataSource()
+  const repo = ds.getRepository(Material)
+
+  const existingMaterial = await repo.findOne({ where: { id }, relations: ['category'] })
+
+  if (!existingMaterial) throw new Error('Material not found')
+  // Map foreign key to relation; entity hook generates UUIDv7 id on insert
+  if (input.name !== undefined) existingMaterial.name = parsed.name
+  if (input.sku !== undefined) existingMaterial.sku = parsed.sku
+  if (input.unit !== undefined) existingMaterial.unit = parsed.unit
+  if (input.categoryId !== undefined)
+    existingMaterial.category = {
+      id: parsed.categoryId
+    } as Material_Category
+
+  await repo.save(existingMaterial)
+  return repo.findOne({ where: { id }, relations: ['category'] }) as Promise<Material>
+}
+
 export async function getMaterial(id: string): Promise<Material | null> {
   const ds = getDataSource()
   return ds.getRepository(Material).findOne({ where: { id }, relations: ['category'] })
+}
+
+export async function deleteSingleMaterial(id: string): Promise<Material> {
+  const ds = getDataSource()
+  const repo = ds.getRepository(Material)
+  const existing = await repo.findOne({ where: { id }, relations: ['category'] })
+  if (!existing) throw new Error('Material not found')
+  await repo.remove(existing)
+  return existing
+}
+
+export async function deleteManyMaterials(ids: string[]): Promise<string[]> {
+  const ds = getDataSource()
+  const repo = ds.getRepository(Material)
+  await repo.delete(ids)
+  return ids
 }
