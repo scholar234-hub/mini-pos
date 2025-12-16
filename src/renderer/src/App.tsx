@@ -1,7 +1,6 @@
 // Refine core and i18n provider types
 import { I18nProvider, Refine } from '@refinedev/core'
 // Simple REST data provider for demo API
-import { electronDataProvider } from './lib/dataProvider'
 // React Router integration for Refine
 import routerProvider, { NavigateToResource } from '@refinedev/react-router'
 // Standard React Router primitives
@@ -21,7 +20,7 @@ import PurchaseOrdersPage from '../pages/purchase-orders'
 import ShipmentsPage from '../pages/shipments'
 import ReportsPage from '../pages/reports'
 import SettingsPage from '../pages/settings'
-
+import { electronDataProvider } from './lib/dataProvider'
 export default function App(): React.ReactElement {
   // Access i18next instance; Refine expects translate/changeLocale/getLocale
   const { i18n } = useI18Next()
@@ -47,11 +46,7 @@ export default function App(): React.ReactElement {
             {
               name: 'materials',
               list: '/products',
-              show: '/products/:id'
             },
-            {
-              name: 'material-category'
-            }
           ]}
         >
           <Routes>

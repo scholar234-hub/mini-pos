@@ -1,74 +1,99 @@
 // Materials list page: shows a grid of materials with search, multi-select delete, and create dialog
-import React from 'react'
+import React from "react";
 // Refine MUI hook to wire DataGrid with server-side data and search
-import { useDataGrid } from '@refinedev/mui'
+import { useDataGrid } from "@refinedev/mui";
 // MUI X DataGrid for tabular display
-import { DataGrid, GridColDef, GridRowSelectionModel } from '@mui/x-data-grid'
+import {
+  DataGrid,
+  GridColDef,
+  GridRowSelectionModel,
+  GridPaginationModel,
+  GridCallbackDetails,
+} from "@mui/x-data-grid";
 // App model types
-import type { Material } from '@renderer/types/models'
 // Refine core: error type and bulk delete mutation
-import { HttpError } from '@refinedev/core'
+import { HttpError } from "@refinedev/core";
 // MUI UI elements and icons
-import { IconButton, Box, InputBase } from '@mui/material'
-import { Search as SearchIcon, Close as ClearIcon } from '@mui/icons-material'
-import ProductCreateButton from './CreateProduct'
-import EditProduct from './EditProduct'
-import DeleteProductButton from './DeleteProduct'
-import BulkDeleteDialog from './BulkDeleteDialog'
+import { IconButton, Box, InputBase } from "@mui/material";
+import { Search as SearchIcon, Close as ClearIcon } from "@mui/icons-material";
+import ProductCreateButton from "./CreateProduct";
+import EditProduct from "./EditProduct";
+import DeleteProductButton from "./DeleteProduct";
+import BulkDeleteDialog from "./BulkDeleteDialog";
+import {  MaterialVariables } from "@renderer/types/trpc";
 // Button that opens the create material dialog (self-contained)
 
-export type MaterialRow = Pick<Material, 'id' | 'name' | 'sku' | 'unit'>
+
 export default function MaterialsList(): React.ReactElement {
   // Bind DataGrid to the 'materials' resource and enable simple "contains name" search
-  const { dataGridProps, search } = useDataGrid<MaterialRow, HttpError, Partial<MaterialRow>>({
-    resource: 'materials',
+  const { dataGridProps, search } = useDataGrid<
+    MaterialVariables,
+    HttpError,
+    Partial<MaterialVariables>
+  >({
+    resource: "materials",
     onSearch: (values) => [
       {
-        field: 'name',
-        operator: 'contains',
-        value: values.name
-      }
+        field: "name",
+        operator: "contains",
+        value: values.name,
+      },
     ],
     filters: {
-      mode: 'off'
-    }
-  })
+      mode: "off",
+    },
+    pagination: {
+      mode: "server",
+      currentPage: 1,
+      pageSize: 10,
+    },
+  });
 
   // Track selected rows for bulk deletion (DataGrid's selection model is an array of row IDs)
-  const [selectedRowKeys, setSelectedRowKeys] = React.useState<GridRowSelectionModel>([])
+  const [selectedRowKeys, setSelectedRowKeys] =
+    React.useState<GridRowSelectionModel>([]);
 
   // True when at least one row is selected
-  const hasSelected = selectedRowKeys.length > 0
+  const hasSelected = selectedRowKeys.length > 0;
 
-  // Trigger bulk delete for selected IDs; on success, clear selection
-  // no-op after refactor; BulkDeleteDialog handles deletion
+  const { rowCount, paginationModel, onPaginationModelChange } =
+    dataGridProps as {
+      rowCount: number;
+      paginationModel: GridPaginationModel;
+      onPaginationModelChange: (
+        model: GridPaginationModel,
+        details: GridCallbackDetails<"pagination">,
+      ) => void;
+    };
 
   // Grid column definitions (display + actions)
-  const columns: GridColDef<MaterialRow>[] = [
+  const columns: GridColDef<MaterialVariables>[] = [
     {
-      field: 'no',
-      headerName: 'No',
-      type: 'number',
-      align: 'left',
-      headerAlign: 'left',
+      field: "no",
+      headerName: "No",
+      type: "number",
+      align: "left",
+      headerAlign: "left",
       minWidth: 10,
       flex: 0,
       sortable: false,
       renderCell: (params) => {
         // Render a 1-based row index based on currently visible rows
-        const rowIndex = params.api.getRowIndexRelativeToVisibleRows(params.id as string)
-        return rowIndex + 1 // 1-based index
-      }
+        const rowIndex = params.api.getRowIndexRelativeToVisibleRows(
+          params.id as string,
+        );
+        return rowIndex + 1; // 1-based index
+      },
     },
-    { field: 'name', headerName: 'Name', minWidth: 60, flex: 0.2 },
-    { field: 'unit', headerName: 'Unit', minWidth: 120, flex: 0.4 },
-    { field: 'sku', headerName: 'ShortCut', minWidth: 120, flex: 0.4 },
+    { field: "name", headerName: "Name", minWidth: 60, flex: 0.2 },
+    { field: "unit", headerName: "Unit", minWidth: 120, flex: 0.4 },
+    { field: "sku", headerName: "ShortCut", minWidth: 120, flex: 0.4 },
 
     {
-      field: 'actions',
-      headerName: '',
-      align: 'right',
-      headerAlign: 'right',
+      field: "actions",
+      headerName: "",
+      align: "right",
+      headerAlign: "right",
       minWidth: 60,
       flex: 0,
       sortable: false,
@@ -78,10 +103,10 @@ export default function MaterialsList(): React.ReactElement {
             <EditProduct id={params.id} />
             <DeleteProductButton id={params.id as string} />
           </>
-        )
-      }
-    }
-  ]
+        );
+      },
+    },
+  ];
 
   return (
     <Box className="text-[13px]">
@@ -95,17 +120,18 @@ export default function MaterialsList(): React.ReactElement {
             className="w-full text-[13px]"
             onChange={(e) => {
               // Trigger "contains name" search
-              search({ name: e.target.value })
+              search({ name: e.target.value });
             }}
-            inputProps={{ 'aria-label': 'search products' }}
+            inputProps={{ "aria-label": "search products" }}
           />
           <IconButton
             size="small"
             onClick={() => {
-              const input = document.querySelector<HTMLInputElement>('input[name="name"]')
-              if (input) input.value = ''
+              const input =
+                document.querySelector<HTMLInputElement>('input[name="name"]');
+              if (input) input.value = "";
               // Clear search input and reset filter
-              search({ name: '' })
+              search({ name: "" });
             }}
             className="text-gray-500 hover:text-gray-700"
           >
@@ -126,6 +152,12 @@ export default function MaterialsList(): React.ReactElement {
         {...dataGridProps}
         columns={columns}
         rowHeight={38}
+        paginationMode="server"
+        pagination
+        pageSizeOptions={[10, 25, 50]}
+        rowCount={rowCount}
+        paginationModel={paginationModel}
+        onPaginationModelChange={onPaginationModelChange}
         disableColumnMenu
         disableColumnFilter
         disableColumnSelector
@@ -133,7 +165,7 @@ export default function MaterialsList(): React.ReactElement {
         // Enable checkbox selection and control it with local state for bulk actions
         checkboxSelection
         onRowSelectionModelChange={(newSelectionMode) => {
-          setSelectedRowKeys(newSelectionMode)
+          setSelectedRowKeys(newSelectionMode);
         }}
         rowSelectionModel={selectedRowKeys}
         disableColumnResize
@@ -141,23 +173,29 @@ export default function MaterialsList(): React.ReactElement {
         showColumnVerticalBorder
         sx={{
           fontSize: 13,
-          '& .MuiDataGrid-columnHeaders': { fontSize: 12 },
-          '& .MuiDataGrid-columnHeader': { display: 'flex', alignItems: 'center' },
-          '& .MuiDataGrid-cell': {
-            display: 'flex',
-            alignItems: 'center',
+          "& .MuiDataGrid-columnHeaders": { fontSize: 12 },
+          "& .MuiDataGrid-columnHeader": {
+            display: "flex",
+            alignItems: "center",
+          },
+          "& .MuiDataGrid-cell": {
+            display: "flex",
+            alignItems: "center",
             fontSize: 13,
             py: 0.5,
-            borderRight: '1px solid #e5e7eb'
+            borderRight: "1px solid #e5e7eb",
           },
-          '& .MuiDataGrid-columnSeparator': { visibility: 'visible', color: '#e5e7eb' },
-          '& .MuiDataGrid-cell:focus': { outline: 'none' },
-          '& .MuiDataGrid-cell:focus-within': { outline: 'none' },
-          '& .MuiDataGrid-columnHeader:focus': { outline: 'none' },
-          '& .MuiDataGrid-columnHeader:focus-within': { outline: 'none' },
-          '& .MuiDataGrid-columnHeaderTitle': { fontSize: 12 }
+          "& .MuiDataGrid-columnSeparator": {
+            visibility: "visible",
+            color: "#e5e7eb",
+          },
+          "& .MuiDataGrid-cell:focus": { outline: "none" },
+          "& .MuiDataGrid-cell:focus-within": { outline: "none" },
+          "& .MuiDataGrid-columnHeader:focus": { outline: "none" },
+          "& .MuiDataGrid-columnHeader:focus-within": { outline: "none" },
+          "& .MuiDataGrid-columnHeaderTitle": { fontSize: 12 },
         }}
       />
     </Box>
-  )
+  );
 }

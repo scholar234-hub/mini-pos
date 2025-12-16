@@ -11,11 +11,7 @@ import {
 } from '@mui/material'
 import { useForm } from '@refinedev/react-hook-form'
 import { useSelect } from '@refinedev/core'
-import type { Material, MaterialCategory } from '@renderer/types/models'
-
-type MaterialCreateForm = Pick<Material, 'name' | 'sku' | 'unit'> & {
-  categoryId: string
-}
+import { MaterialCategoryVariables, MaterialVariables } from '@renderer/types/trpc'
 
 export default function ProductCreateButton(): React.ReactElement {
   const [open, setOpen] = React.useState(false)
@@ -25,7 +21,7 @@ export default function ProductCreateButton(): React.ReactElement {
     register,
     handleSubmit,
     reset
-  } = useForm<MaterialCreateForm>({
+  } = useForm<MaterialVariables>({
     refineCoreProps: {
       resource: 'materials',
       action: 'create',
@@ -46,7 +42,7 @@ export default function ProductCreateButton(): React.ReactElement {
     }
   })
 
-  const { options = [] } = useSelect<MaterialCategory>({
+  const { options = [] } = useSelect<MaterialCategoryVariables>({
     resource: 'material-category',
     optionLabel: 'name',
     optionValue: 'id'

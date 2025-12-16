@@ -1,10 +1,10 @@
 {
   "extends": "@electron-toolkit/tsconfig/tsconfig.web.json",
   "include": [
-    "src/renderer/**/*"
+    "src/renderer/**/*",
+    "src/main/router.ts"
   ],
   "exclude": [
-    "src/main/**/*",
     "src/preload/**/*"
   ],
   "compilerOptions": {
