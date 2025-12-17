@@ -97,6 +97,7 @@ export const router = t.router({
           sku: z.string().optional(),
           categoryId: z.uuidv7(),
           price: z.number().default(0),
+          currency: z.string().default("MMK"),
         }),
       )
       .mutation(async ({ input }) => {
@@ -120,6 +121,7 @@ export const router = t.router({
           sku: z.string().optional(),
           categoryId: z.uuidv7().optional(),
           price: z.number().optional(),
+          currency: z.string().optional(),
         }),
       )
       .mutation(async ({ input }) => {

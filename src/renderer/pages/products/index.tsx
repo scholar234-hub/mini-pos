@@ -112,9 +112,10 @@ export default function MaterialsList(): React.ReactElement {
         return (Number(currentPage) - 1) * Number(pageSize) + localIndex + 1;
       },
     },
-    { field: "name", headerName: t("products.fields.name"), minWidth: 60, flex: 0.2 },
-    { field: "price", headerName: t("products.fields.price"), minWidth: 60, flex: 0.2 },
+    { field: "name", headerName: t("products.fields.name"), minWidth: 60, flex: 0.2 , resizable : true },
     { field: "unit", headerName: t("products.fields.unit"), minWidth: 120, flex: 0.4 },
+    { field: "price", headerName: t("products.fields.price"), minWidth: 60, flex: 0.2 },
+    { field: "currency", headerName: t("products.fields.currency"), minWidth: 60, flex: 0.2 },
     { field: "sku", headerName: t("products.fields.sku"), minWidth: 120, flex: 0.4 },
     {
       field: "actions",
@@ -239,7 +240,6 @@ export default function MaterialsList(): React.ReactElement {
           setSelectedRowKeys(newSelectionMode);
         }}
         rowSelectionModel={selectedRowKeys}
-        disableColumnResize
         showCellVerticalBorder
         showColumnVerticalBorder
         sortingMode="server"

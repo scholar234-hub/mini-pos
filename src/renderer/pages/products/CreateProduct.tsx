@@ -2,6 +2,7 @@ import * as React from 'react'
 import {
   Button,
   TextField,
+  MenuItem,
   Dialog,
   DialogTitle,
   DialogContent,
@@ -112,6 +113,21 @@ export default function ProductCreateButton(): React.ReactElement {
               variant="outlined"
               {...register('price', { valueAsNumber: true })}
             />
+
+            <TextField
+              select
+              label={t('products.fields.currency')}
+              defaultValue="MMK"
+              size="small"
+              fullWidth
+              variant="outlined"
+              {...register('currency')}
+            >
+                <MenuItem value="MMK">MMK</MenuItem>
+                <MenuItem value="USD">USD</MenuItem>
+                <MenuItem value="THB">THB</MenuItem>
+                <MenuItem value="CNY">CNY</MenuItem>
+            </TextField>
 
             <MaterialCategorySelect
               defaultValue=""

@@ -2,6 +2,7 @@ import { Edit } from '@mui/icons-material' // Changed from EditNote to Edit
 import {
   Box,
   TextField,
+  MenuItem,
   Dialog,
   DialogTitle,
   DialogContent,
@@ -119,6 +120,21 @@ const EditProduct: React.FC<EditProductProps> = ({ id }) => {
               {...register('price', { valueAsNumber: true })}
               defaultValue={defaultValue?.price ?? 0}
             />
+
+            <TextField
+              select
+              label={t('products.fields.currency')}
+              size="small"
+              fullWidth
+              variant="outlined"
+              {...register('currency')}
+              defaultValue={defaultValue?.currency ?? 'MMK'}
+            >
+                <MenuItem value="MMK">MMK</MenuItem>
+                <MenuItem value="USD">USD</MenuItem>
+                <MenuItem value="THB">THB</MenuItem>
+                <MenuItem value="CNY">CNY</MenuItem>
+            </TextField>
 
             <TextField
               label={t('products.fields.unit')}

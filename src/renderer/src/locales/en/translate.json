@@ -32,7 +32,8 @@
       "unit": "Unit",
       "sku": "SKU",
       "actions": "Actions",
-      "category": "Category"
+      "category": "Category",
+      "currency": "Currency"
     },
     "actions": {
       "create": "Create",
@@ -48,7 +49,8 @@
       "name": "e.g., Steel Plate",
       "unit": "e.g., kg, pcs",
       "sku": "e.g., STL-001",
-      "price": "0"
+      "price": "0",
+      "currency": "MMK"
     },
     "dialogs": {
       "create": {

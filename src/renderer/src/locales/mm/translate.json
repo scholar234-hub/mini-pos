@@ -32,7 +32,8 @@
       "unit": "ယူနစ်",
       "sku": "SKU",
       "actions": "လုပ်ဆောင်ချက်များ",
-      "category": "အမျိုးအစား"
+      "category": "အမျိုးအစား",
+      "currency": "ငွေကြေး"
     },
     "actions": {
       "create": "အသစ်ဖန်တီးပါ",
@@ -48,7 +49,8 @@
       "name": "ဥပမာ - Steel Plate",
       "unit": "ဥပမာ - kg, pcs",
       "sku": "ဥပမာ - STL-001",
-      "price": "0"
+      "price": "0",
+      "currency": "MMK"
     },
     "dialogs": {
       "create": {

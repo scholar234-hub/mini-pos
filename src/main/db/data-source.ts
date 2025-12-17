@@ -6,7 +6,7 @@ export const createDataSource = (databasePath: string): DataSource =>
   new DataSource({
     type: 'better-sqlite3',
     database: databasePath,
-    synchronize: false,
+    synchronize: true,
     logging: false,
     entities: [Material, Material_Category],
     migrations: [],

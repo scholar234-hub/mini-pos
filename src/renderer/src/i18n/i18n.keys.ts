@@ -33,6 +33,7 @@ export type TranslationKeys = {
       sku: string
       actions: string
       category: string
+      currency: string
     }
     actions: {
       create: string
@@ -49,6 +50,7 @@ export type TranslationKeys = {
       unit: string
       sku: string
       price: string
+      currency: string
     }
     dialogs: {
       create: {

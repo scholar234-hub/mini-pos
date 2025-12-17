@@ -3,7 +3,7 @@ import seedData from '../../../resources/seed.json'
 import { Material } from '../entities/material'
 import { Material_Category } from '../entities/material_category'
 type MaterialCategorySeed = { name: string; description?: string | null }
-type MaterialSeed = { name: string; unit: string; sku?: string | null; category: string; price?: number }
+type MaterialSeed = { name: string; unit: string; sku?: string | null; category: string; price?: number; currency?: string }
 
 // Dev-only seed types above; no runtime validation
 export async function seedFromJson(ds: DataSource): Promise<void> {
@@ -39,7 +39,7 @@ export async function seedFromJson(ds: DataSource): Promise<void> {
         .getOne()
     }
     if (!existing) {
-      const base: Partial<Material> = { name: m.name, unit: m.unit, category, price: m.price ?? 0 }
+      const base: Partial<Material> = { name: m.name, unit: m.unit, category, price: m.price ?? 0, currency: m.currency ?? 'MMK' }
       const entity = matRepo.create({ ...base, sku: m.sku ?? undefined })
       await matRepo.save(entity)
     }
