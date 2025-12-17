@@ -20,9 +20,8 @@ import ProductCreateButton from "./CreateProduct";
 import EditProduct from "./EditProduct";
 import DeleteProductButton from "./DeleteProduct";
 import BulkDeleteDialog from "./BulkDeleteDialog";
-import {  MaterialVariables } from "@renderer/types/trpc";
+import { MaterialVariables } from "@renderer/types/trpc";
 // Button that opens the create material dialog (self-contained)
-
 
 export default function MaterialsList(): React.ReactElement {
   // Bind DataGrid to the 'materials' resource and enable simple "contains name" search
@@ -44,8 +43,8 @@ export default function MaterialsList(): React.ReactElement {
     },
     pagination: {
       mode: "server",
+      pageSize: 10, // ✅ Explicitly set to 10
       currentPage: 1,
-      pageSize: 10,
     },
   });
 
@@ -56,6 +55,8 @@ export default function MaterialsList(): React.ReactElement {
   // True when at least one row is selected
   const hasSelected = selectedRowKeys.length > 0;
 
+  // pagination
+
   const { rowCount, paginationModel, onPaginationModelChange } =
     dataGridProps as {
       rowCount: number;
@@ -65,6 +66,8 @@ export default function MaterialsList(): React.ReactElement {
         details: GridCallbackDetails<"pagination">,
       ) => void;
     };
+
+  // pagination
 
   // Grid column definitions (display + actions)
   const columns: GridColDef<MaterialVariables>[] = [
@@ -78,11 +81,11 @@ export default function MaterialsList(): React.ReactElement {
       flex: 0,
       sortable: false,
       renderCell: (params) => {
-        // Render a 1-based row index based on currently visible rows
-        const rowIndex = params.api.getRowIndexRelativeToVisibleRows(
-          params.id as string,
-        );
-        return rowIndex + 1; // 1-based index
+        // params.api.getRowIndexRelativeToVisibleRows(params.id) gives 0-based index on current page
+        const localIndex =
+          params.api.getRowIndexRelativeToVisibleRows(params.id) ?? 0;
+
+        return paginationModel.page * paginationModel.pageSize + localIndex + 1;
       },
     },
     { field: "name", headerName: "Name", minWidth: 60, flex: 0.2 },

@@ -8,15 +8,47 @@ const t = initTRPC.create();
 
 export const router = t.router({
   materials: t.router({
-    list: t.procedure.query(async () => {
-      const ds = getDataSource();
-      const repo = ds.getRepository(Material);
-      const [materials, total] = await repo
-        .createQueryBuilder("material")
-        .leftJoinAndSelect("material.category", "category")
-        .getManyAndCount();
-      return { materials, total };
-    }),
+    list: t.procedure
+      .input(
+        z.object({
+          pagination: z
+            .object({
+              offset: z.number().default(0),
+              limit: z.number().default(10),
+            })
+            .optional(),
+        }),
+      )
+      .query(async ({ input }) => {
+        const { offset = 0, limit = 10 } = input.pagination || {};
+
+        const ds = getDataSource();
+        const repo = ds.getRepository(Material);
+        const [materials, total] = await repo
+          .createQueryBuilder("material")
+          .leftJoinAndSelect("material.category", "category")
+          .skip(offset)
+          .take(limit)
+          .getManyAndCount();
+        return { materials, total };
+      }),
+    findOne: t.procedure
+      .input(
+        z.object({
+          id: z.string(),
+        }),
+      )
+      .query(async ({ input }) => {
+        const ds = getDataSource();
+        const repo = ds.getRepository(Material);
+        const material = repo
+          .createQueryBuilder("material")
+          .leftJoinAndSelect("material.category", "category")
+          .where("material.id =:id", { id: input.id })
+          .getOne();
+
+        return material;
+      }),
     create: t.procedure
       .input(
         z.object({
@@ -28,13 +60,13 @@ export const router = t.router({
         }),
       )
       .mutation(async ({ input }) => {
-        console.log('CREATE INPUT:', input);
+        console.log("CREATE INPUT:", input);
 
         const ds = getDataSource();
         const repo = ds.getRepository(Material);
         const newMeterial = repo.create({
           ...input,
-          category : { id : input.categoryId}
+          category: { id: input.categoryId },
         });
         const savedMaterial = await repo.save(newMeterial);
         return savedMaterial;

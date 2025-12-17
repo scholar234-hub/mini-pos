@@ -13,7 +13,7 @@ import {
 } from '@mui/material'
 import { BaseKey, useSelect } from '@refinedev/core'
 import { useForm } from '@refinedev/react-hook-form'
-import { Material, MaterialCategory } from '@renderer/types/models'
+import { MaterialCategoryVariables, MaterialVariables } from '@renderer/types/trpc'
 import React from 'react'
 
 type EditProductProps = {
@@ -26,7 +26,7 @@ const EditProduct: React.FC<EditProductProps> = ({ id }) => {
     refineCore: { onFinish, query },
     register,
     handleSubmit
-  } = useForm<Material>({
+  } = useForm<MaterialVariables>({
     refineCoreProps: {
       resource: 'materials',
       action: 'edit',
@@ -47,7 +47,7 @@ const EditProduct: React.FC<EditProductProps> = ({ id }) => {
     }
   })
 
-  const { options = [] } = useSelect<MaterialCategory>({
+  const { options = [] } = useSelect<MaterialCategoryVariables>({
     resource: 'material-category',
     optionLabel: 'name',
     optionValue: 'id'
@@ -175,7 +175,7 @@ const EditProduct: React.FC<EditProductProps> = ({ id }) => {
               size="small"
               fullWidth
               variant="outlined"
-              defaultValue={defaultValue?.category?.id ?? ''}
+              defaultValue={defaultValue?.categoryId ?? ''}
               {...register('categoryId')}
               sx={{
                 '& .MuiInputLabel-root': { fontSize: '0.8125rem' },
