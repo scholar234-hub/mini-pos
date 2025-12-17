@@ -6,14 +6,15 @@ import {
   DialogTitle,
   DialogContent,
   DialogActions,
-  DialogContentText,
-  MenuItem
+  DialogContentText
 } from '@mui/material'
 import { useForm } from '@refinedev/react-hook-form'
-import { useSelect } from '@refinedev/core'
-import { MaterialCategoryVariables, MaterialVariables } from '@renderer/types/trpc'
+import { useTranslate } from '@refinedev/core'
+import {  MaterialVariables } from '@renderer/types/trpc'
+import { MaterialCategorySelect } from '@components/MaterialCategorySelect'
 
 export default function ProductCreateButton(): React.ReactElement {
+  const t = useTranslate()
   const [open, setOpen] = React.useState(false)
 
   const {
@@ -30,22 +31,16 @@ export default function ProductCreateButton(): React.ReactElement {
         setOpen(false)
       },
       errorNotification: () => ({
-        message: 'Failed to create material',
-        description: 'Invalid Input',
+        message: t('products.dialogs.create.error'),
+        description: t('products.dialogs.create.error_desc'),
         type: 'error'
       }),
       successNotification: () => ({
-        message: 'Successfully created material',
-        description: 'Materials created successfully',
+        message: t('products.dialogs.create.success'),
+        description: t('products.dialogs.create.success_desc'),
         type: 'success'
       })
     }
-  })
-
-  const { options = [] } = useSelect<MaterialCategoryVariables>({
-    resource: 'material-category',
-    optionLabel: 'name',
-    optionValue: 'id'
   })
 
   return (
@@ -54,22 +49,8 @@ export default function ProductCreateButton(): React.ReactElement {
         variant="contained"
         size="small"
         onClick={() => setOpen(true)}
-        sx={{
-          bgcolor: '#2563eb', // equivalent to bg-blue-600
-          borderRadius: '3px',
-          textTransform: 'none',
-          fontWeight: 600,
-          fontSize: '0.8125rem',
-          px: 2,
-          py: 0.5,
-          boxShadow: 'none', // no shadow
-          '&:hover': {
-            bgcolor: '#1d4ed8',
-            boxShadow: 'none'
-          }
-        }}
       >
-        Create
+        {t('products.actions.create')}
       </Button>
 
       <Dialog
@@ -79,170 +60,78 @@ export default function ProductCreateButton(): React.ReactElement {
         maxWidth="xs"
         PaperProps={{
           sx: {
-            borderRadius: '3px', // small corner
+            borderRadius: '3px',
             boxShadow: '0 10px 15px -3px rgba(0,0,0,0.1)',
             m: { xs: 2, sm: 4 }
           }
         }}
       >
-        <DialogTitle sx={{ fontSize: '1.125rem', fontWeight: 600, pb: 1, pt: 3, px: 3 }}>
-          Create Material
+        <DialogTitle>
+          {t('products.dialogs.create.title')}
         </DialogTitle>
 
-        <DialogContent sx={{ px: 3, pb: 2 }}>
-          <DialogContentText sx={{ fontSize: '0.8125rem', color: '#64748b', mb: 3 }}>
-            Add a new material with name, unit, SKU, and category.
+        <DialogContent>
+          <DialogContentText>
+            {t('products.dialogs.create.subtitle')}
           </DialogContentText>
 
           <form onSubmit={handleSubmit(onFinish)} className="space-y-3" id="material-create-form">
             <TextField
-              label="Material Name"
-              placeholder="e.g., Steel Plate"
+              label={t('products.fields.name')}
+              placeholder={t('products.placeholders.name')}
               size="small"
               fullWidth
               variant="outlined"
               {...register('name')}
-              sx={{
-                '& .MuiInputLabel-root': { fontSize: '0.8125rem' },
-                '& .MuiInputLabel-root.Mui-focused': { color: '#2563eb' },
-                '& .MuiOutlinedInput-root': {
-                  borderRadius: '3px',
-                  bgcolor: '#f8fafc',
-                  '& fieldset': { borderColor: '#e2e8f0' },
-                  '&:hover fieldset': { borderColor: '#94a3b8' },
-                  '&.Mui-focused fieldset': { borderColor: '#2563eb' }
-                },
-                '& .MuiOutlinedInput-input': {
-                  py: 0.875,
-                  fontSize: '0.8125rem'
-                }
-              }}
             />
 
             <TextField
-              label="Unit"
-              placeholder="e.g., kg, pcs"
+              label={t('products.fields.unit')}
+              placeholder={t('products.placeholders.unit')}
               size="small"
               fullWidth
               variant="outlined"
               {...register('unit')}
-              sx={{
-                '& .MuiInputLabel-root': { fontSize: '0.8125rem' },
-                '& .MuiInputLabel-root.Mui-focused': { color: '#2563eb' },
-                '& .MuiOutlinedInput-root': {
-                  borderRadius: '3px',
-                  bgcolor: '#f8fafc',
-                  '& fieldset': { borderColor: '#e2e8f0' },
-                  '&:hover fieldset': { borderColor: '#94a3b8' },
-                  '&.Mui-focused fieldset': { borderColor: '#2563eb' }
-                },
-                '& .MuiOutlinedInput-input': {
-                  py: 0.875,
-                  fontSize: '0.8125rem'
-                }
-              }}
             />
 
             <TextField
-              label="SKU (Optional)"
-              placeholder="e.g., STL-001"
+              label={t('products.fields.sku')}
+              placeholder={t('products.placeholders.sku')}
               size="small"
               fullWidth
               variant="outlined"
               {...register('sku')}
-              sx={{
-                '& .MuiInputLabel-root': { fontSize: '0.8125rem' },
-                '& .MuiInputLabel-root.Mui-focused': { color: '#2563eb' },
-                '& .MuiOutlinedInput-root': {
-                  borderRadius: '3px',
-                  bgcolor: '#f8fafc',
-                  '& fieldset': { borderColor: '#e2e8f0' },
-                  '&:hover fieldset': { borderColor: '#94a3b8' },
-                  '&.Mui-focused fieldset': { borderColor: '#2563eb' }
-                },
-                '& .MuiOutlinedInput-input': {
-                  py: 0.875,
-                  fontSize: '0.8125rem'
-                }
-              }}
             />
 
             <TextField
-              select
-              label="Category"
+              label={t('products.fields.price')}
+              placeholder={t('products.placeholders.price')}
+              type="number"
               size="small"
               fullWidth
               variant="outlined"
+              {...register('price', { valueAsNumber: true })}
+            />
+
+            <MaterialCategorySelect
               defaultValue=""
               {...register('categoryId')}
-              sx={{
-                '& .MuiInputLabel-root': { fontSize: '0.8125rem' },
-                '& .MuiInputLabel-root.Mui-focused': { color: '#2563eb' },
-                '& .MuiOutlinedInput-root': {
-                  borderRadius: '3px',
-                  bgcolor: '#f8fafc',
-                  '& fieldset': { borderColor: '#e2e8f0' },
-                  '&:hover fieldset': { borderColor: '#94a3b8' },
-                  '&.Mui-focused fieldset': { borderColor: '#2563eb' }
-                },
-                '& .MuiSelect-select': {
-                  py: 0.875,
-                  fontSize: '0.8125rem'
-                }
-              }}
-            >
-              <MenuItem value="" disabled sx={{ fontSize: '0.8125rem', color: '#94a3b8' }}>
-                Select category
-              </MenuItem>
-              {options.map((category) => (
-                <MenuItem
-                  key={category.value}
-                  value={category.value}
-                  sx={{ fontSize: '0.8125rem' }}
-                >
-                  {category.label}
-                </MenuItem>
-              ))}
-            </TextField>
+            />
           </form>
         </DialogContent>
 
-        <DialogActions sx={{ px: 3, py: 2, gap: 1.5, bgcolor: '#f8fafc' }}>
+        <DialogActions>
           <Button
             onClick={() => setOpen(false)}
-            sx={{
-              textTransform: 'none',
-              fontSize: '0.8125rem',
-              fontWeight: 500,
-              color: '#64748b',
-              px: 2.5,
-              py: 0.75,
-              borderRadius: '3px',
-              '&:hover': { bgcolor: '#e2e8f0' }
-            }}
           >
-            Cancel
+            {t('products.actions.cancel')}
           </Button>
           <Button
             type="submit"
             form="material-create-form"
             variant="contained"
-            sx={{
-              textTransform: 'none',
-              fontSize: '0.8125rem',
-              fontWeight: 600,
-              bgcolor: '#2563eb',
-              px: 3,
-              py: 0.75,
-              borderRadius: '3px',
-              boxShadow: 'none',
-              '&:hover': {
-                bgcolor: '#1d4ed8',
-                boxShadow: 'none'
-              }
-            }}
           >
-            Create
+            {t('products.actions.create')}
           </Button>
         </DialogActions>
       </Dialog>

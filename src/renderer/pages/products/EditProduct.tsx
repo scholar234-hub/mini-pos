@@ -1,7 +1,6 @@
 import { Edit } from '@mui/icons-material' // Changed from EditNote to Edit
 import {
   Box,
-  MenuItem,
   TextField,
   Dialog,
   DialogTitle,
@@ -11,16 +10,18 @@ import {
   Button,
   IconButton
 } from '@mui/material'
-import { BaseKey, useSelect } from '@refinedev/core'
+import { BaseKey, useTranslate } from '@refinedev/core'
 import { useForm } from '@refinedev/react-hook-form'
-import { MaterialCategoryVariables, MaterialVariables } from '@renderer/types/trpc'
+import {  MaterialVariables } from '@renderer/types/trpc'
 import React from 'react'
+import { MaterialCategorySelect } from '../../components/MaterialCategorySelect'
 
 type EditProductProps = {
   id: BaseKey
 }
 
 const EditProduct: React.FC<EditProductProps> = ({ id }) => {
+  const t = useTranslate()
   const [open, setOpen] = React.useState(false)
   const {
     refineCore: { onFinish, query },
@@ -35,22 +36,16 @@ const EditProduct: React.FC<EditProductProps> = ({ id }) => {
         setOpen(false)
       },
       errorNotification: () => ({
-        message: 'Failed to edit material',
-        description: 'Invalid Input',
+        message: t('products.dialogs.edit.error'),
+        description: t('products.dialogs.edit.error_desc'),
         type: 'error'
       }),
       successNotification: () => ({
-        message: 'Successfully edited material',
-        description: 'Material updated successfully',
+        message: t('products.dialogs.edit.success'),
+        description: t('products.dialogs.edit.success_desc'),
         type: 'success'
       })
     }
-  })
-
-  const { options = [] } = useSelect<MaterialCategoryVariables>({
-    resource: 'material-category',
-    optionLabel: 'name',
-    optionValue: 'id'
   })
 
   const defaultValue = query?.data?.data
@@ -82,13 +77,13 @@ const EditProduct: React.FC<EditProductProps> = ({ id }) => {
           }
         }}
       >
-        <DialogTitle sx={{ fontSize: '1.125rem', fontWeight: 600, pb: 1, pt: 3, px: 3 }}>
-          Edit Material
+        <DialogTitle>
+          {t('products.dialogs.edit.title')}
         </DialogTitle>
 
-        <DialogContent sx={{ px: 3, pb: 2 }}>
-          <DialogContentText sx={{ fontSize: '0.8125rem', color: '#64748b', mb: 3 }}>
-            Update material details below and choose a category.
+        <DialogContent>
+          <DialogContentText>
+            {t('products.dialogs.edit.subtitle')}
           </DialogContentText>
 
           <Box
@@ -98,153 +93,61 @@ const EditProduct: React.FC<EditProductProps> = ({ id }) => {
             id="material-edit-form"
           >
             <TextField
-              label="Material Name"
+              label={t('products.fields.name')}
               size="small"
               fullWidth
               variant="outlined"
               {...register('name')}
               defaultValue={defaultValue?.name}
-              sx={{
-                '& .MuiInputLabel-root': { fontSize: '0.8125rem' },
-                '& .MuiInputLabel-root.Mui-focused': { color: '#2563eb' },
-                '& .MuiOutlinedInput-root': {
-                  borderRadius: '3px',
-                  bgcolor: '#f8fafc',
-                  '& fieldset': { borderColor: '#e2e8f0' },
-                  '&:hover fieldset': { borderColor: '#94a3b8' },
-                  '&.Mui-focused fieldset': { borderColor: '#2563eb' }
-                },
-                '& .MuiOutlinedInput-input': {
-                  py: 0.875,
-                  fontSize: '0.8125rem'
-                }
-              }}
             />
 
             <TextField
-              label="SKU (Optional)"
+              label={t('products.fields.sku')}
               size="small"
               fullWidth
               variant="outlined"
               {...register('sku')}
               defaultValue={defaultValue?.sku ?? ''}
-              sx={{
-                '& .MuiInputLabel-root': { fontSize: '0.8125rem' },
-                '& .MuiInputLabel-root.Mui-focused': { color: '#2563eb' },
-                '& .MuiOutlinedInput-root': {
-                  borderRadius: '3px',
-                  bgcolor: '#f8fafc',
-                  '& fieldset': { borderColor: '#e2e8f0' },
-                  '&:hover fieldset': { borderColor: '#94a3b8' },
-                  '&.Mui-focused fieldset': { borderColor: '#2563eb' }
-                },
-                '& .MuiOutlinedInput-input': {
-                  py: 0.875,
-                  fontSize: '0.8125rem'
-                }
-              }}
             />
 
             <TextField
-              label="Unit"
+              label={t('products.fields.price')}
+              type="number"
+              size="small"
+              fullWidth
+              variant="outlined"
+              {...register('price', { valueAsNumber: true })}
+              defaultValue={defaultValue?.price ?? 0}
+            />
+
+            <TextField
+              label={t('products.fields.unit')}
               size="small"
               fullWidth
               variant="outlined"
               {...register('unit')}
               defaultValue={defaultValue?.unit}
-              sx={{
-                '& .MuiInputLabel-root': { fontSize: '0.8125rem' },
-                '& .MuiInputLabel-root.Mui-focused': { color: '#2563eb' },
-                '& .MuiOutlinedInput-root': {
-                  borderRadius: '3px',
-                  bgcolor: '#f8fafc',
-                  '& fieldset': { borderColor: '#e2e8f0' },
-                  '&:hover fieldset': { borderColor: '#94a3b8' },
-                  '&.Mui-focused fieldset': { borderColor: '#2563eb' }
-                },
-                '& .MuiOutlinedInput-input': {
-                  py: 0.875,
-                  fontSize: '0.8125rem'
-                }
-              }}
             />
 
-            <TextField
-              select
-              label="Category"
-              size="small"
-              fullWidth
-              variant="outlined"
+            <MaterialCategorySelect
               defaultValue={defaultValue?.categoryId ?? ''}
               {...register('categoryId')}
-              sx={{
-                '& .MuiInputLabel-root': { fontSize: '0.8125rem' },
-                '& .MuiInputLabel-root.Mui-focused': { color: '#2563eb' },
-                '& .MuiOutlinedInput-root': {
-                  borderRadius: '3px',
-                  bgcolor: '#f8fafc',
-                  '& fieldset': { borderColor: '#e2e8f0' },
-                  '&:hover fieldset': { borderColor: '#94a3b8' },
-                  '&.Mui-focused fieldset': { borderColor: '#2563eb' }
-                },
-                '& .MuiSelect-select': {
-                  py: 0.875,
-                  fontSize: '0.8125rem'
-                }
-              }}
-            >
-              <MenuItem value="" disabled sx={{ fontSize: '0.8125rem', color: '#94a3b8' }}>
-                Select category
-              </MenuItem>
-              {options.map((category) => (
-                <MenuItem
-                  key={category.value}
-                  value={category.value}
-                  sx={{ fontSize: '0.8125rem' }}
-                >
-                  {category.label}
-                </MenuItem>
-              ))}
-            </TextField>
+            />
           </Box>
         </DialogContent>
 
-        <DialogActions sx={{ px: 3, py: 2, gap: 1.5, bgcolor: '#f8fafc' }}>
+        <DialogActions>
           <Button
             onClick={() => setOpen(false)}
-            sx={{
-              textTransform: 'none',
-              fontSize: '0.8125rem',
-              fontWeight: 500,
-              color: '#64748b',
-              px: 2.5,
-              py: 0.75,
-              borderRadius: '3px',
-              '&:hover': { bgcolor: '#e2e8f0' }
-            }}
           >
-            Cancel
+            {t('products.actions.cancel')}
           </Button>
           <Button
             type="submit"
             form="material-edit-form"
             variant="contained"
-            sx={{
-              textTransform: 'none',
-              fontSize: '0.8125rem',
-              fontWeight: 600,
-              bgcolor: '#2563eb',
-              px: 3,
-              py: 0.75,
-              borderRadius: '3px',
-              boxShadow: 'none',
-              '&:hover': {
-                bgcolor: '#1d4ed8',
-                boxShadow: 'none'
-              }
-            }}
           >
-            Save
+            {t('products.actions.save')}
           </Button>
         </DialogActions>
       </Dialog>

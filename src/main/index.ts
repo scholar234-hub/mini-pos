@@ -5,6 +5,7 @@ import { electronApp, optimizer, is } from '@electron-toolkit/utils'
 import icon from '../../resources/icon.png?asset'
 import { DataSource } from 'typeorm'
 import { createDataSource } from './db/data-source'
+import { seedFromJson } from './db/seeder'
 import { createIPCHandler } from 'trpc-electron/main'
 import { router } from './router'
 
@@ -66,10 +67,15 @@ app.whenReady().then(async () => {
       console.log('Initializing DataSource...')
       AppDataSource = createDataSource(join(app.getPath('userData'), 'pos.sqlite'))
       await AppDataSource.initialize()
+      
+      console.log('Synchronizing database...')
+      await AppDataSource.synchronize()
+      
+      console.log('Seeding database...')
+      await seedFromJson(AppDataSource)
 
       if (!is.dev) {
         console.log('Running migrations...')
-        await AppDataSource.synchronize()
         await AppDataSource.runMigrations()
       }
 

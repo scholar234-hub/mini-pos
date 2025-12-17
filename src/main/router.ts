@@ -19,6 +19,11 @@ export const router = t.router({
             })
             .optional(),
           search: z.string().optional(),
+          categoryId: z.string().optional(),
+          sortBy : z.object({
+            field: z.string(),
+            order: z.enum(['asc', 'desc'])
+          }).optional() 
         }),
       )
       .query(async ({ input }) => {
@@ -39,6 +44,24 @@ export const router = t.router({
               search: `%${searchValue}%`,
             },
           );
+        }
+
+        if (input.categoryId) {
+          finalMaterials = finalMaterials.andWhere(
+            "category.id = :categoryId",
+            {
+              categoryId: input.categoryId,
+            },
+          );
+        }
+
+        if(input.sortBy){
+          const { field, order } = input.sortBy;
+          if (field === 'categoryId') {
+            finalMaterials = finalMaterials.orderBy('category.name', order.toUpperCase() as "ASC" | "DESC");
+          } else {
+            finalMaterials = finalMaterials.orderBy(`material.${field}`, order.toUpperCase() as "ASC" | "DESC");
+          }
         }
 
         const [materials, total] = await finalMaterials
@@ -73,6 +96,7 @@ export const router = t.router({
           unit: z.string().min(1),
           sku: z.string().optional(),
           categoryId: z.uuidv7(),
+          price: z.number().default(0),
         }),
       )
       .mutation(async ({ input }) => {
@@ -86,6 +110,51 @@ export const router = t.router({
         });
         const savedMaterial = await repo.save(newMeterial);
         return savedMaterial;
+      }),
+    update: t.procedure
+      .input(
+        z.object({
+          id: z.string(),
+          name: z.string().min(1).optional(),
+          unit: z.string().min(1).optional(),
+          sku: z.string().optional(),
+          categoryId: z.uuidv7().optional(),
+          price: z.number().optional(),
+        }),
+      )
+      .mutation(async ({ input }) => {
+        const ds = getDataSource();
+        const repo = ds.getRepository(Material);
+        const { id, categoryId, ...updateData } = input;
+        
+        const materialToUpdate = await repo.findOneBy({ id });
+        if (!materialToUpdate) {
+            throw new Error(`Material with id ${id} not found`);
+        }
+
+        if (categoryId) {
+            materialToUpdate.category = { id: categoryId } as any;
+        }
+        
+        Object.assign(materialToUpdate, updateData);
+
+        return await repo.save(materialToUpdate);
+      }),
+    delete: t.procedure
+      .input(z.object({ id: z.string() }))
+      .mutation(async ({ input }) => {
+        const ds = getDataSource();
+        const repo = ds.getRepository(Material);
+        await repo.delete(input.id);
+        return { id: input.id };
+      }),
+    deleteMany: t.procedure
+      .input(z.object({ ids: z.array(z.string()) }))
+      .mutation(async ({ input }) => {
+        const ds = getDataSource();
+        const repo = ds.getRepository(Material);
+        await repo.delete(input.ids);
+        return { ids: input.ids };
       }),
   }),
   category: t.router({

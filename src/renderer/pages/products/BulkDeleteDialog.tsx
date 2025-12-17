@@ -1,6 +1,6 @@
 import React from 'react'
 import { Button, Dialog, DialogTitle, DialogActions } from '@mui/material'
-import { useDeleteMany } from '@refinedev/core'
+import { useDeleteMany, useTranslate } from '@refinedev/core'
 
 type BulkDeleteDialogProps = {
   ids: string[]
@@ -9,6 +9,7 @@ type BulkDeleteDialogProps = {
 }
 
 const BulkDeleteDialog: React.FC<BulkDeleteDialogProps> = ({ ids, disabled, onDeleted }) => {
+  const t = useTranslate()
   const [open, setOpen] = React.useState(false)
   const { mutate } = useDeleteMany()
 
@@ -37,14 +38,14 @@ const BulkDeleteDialog: React.FC<BulkDeleteDialogProps> = ({ ids, disabled, onDe
         variant="contained"
         className="shadow-none"
       >
-        Delete
+        {t('products.actions.bulk_delete')}
       </Button>
       <Dialog open={open} onClose={() => setOpen(false)}>
-        <DialogTitle>Delete {ids.length} selected materials?</DialogTitle>
+        <DialogTitle>{t('products.dialogs.delete.bulk_title', { count: ids.length })}</DialogTitle>
         <DialogActions>
-          <Button onClick={() => setOpen(false)}>Cancel</Button>
+          <Button onClick={() => setOpen(false)}>{t('products.actions.cancel')}</Button>
           <Button color="error" onClick={handleConfirm}>
-            Delete
+            {t('products.actions.delete')}
           </Button>
         </DialogActions>
       </Dialog>

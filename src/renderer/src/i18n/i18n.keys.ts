@@ -24,4 +24,53 @@ export type TranslationKeys = {
       list?: string
     }
   }
+  products: {
+    fields: {
+      no: string
+      name: string
+      price: string
+      unit: string
+      sku: string
+      actions: string
+      category: string
+    }
+    actions: {
+      create: string
+      edit: string
+      delete: string
+      cancel: string
+      save: string
+      bulk_delete: string
+    }
+    placeholders: {
+      search: string
+      all_categories: string
+      name: string
+      unit: string
+      sku: string
+      price: string
+    }
+    dialogs: {
+      create: {
+        title: string
+        subtitle: string
+        success: string
+        success_desc: string
+        error: string
+        error_desc: string
+      }
+      edit: {
+        title: string
+        subtitle: string
+        success: string
+        success_desc: string
+        error: string
+        error_desc: string
+      }
+      delete: {
+        title: string
+        bulk_title: string
+      }
+    }
+  }
 }

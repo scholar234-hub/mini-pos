@@ -3,6 +3,8 @@ import {
   CreateParams,
   CreateResponse,
   DataProvider,
+  DeleteManyParams,
+  DeleteManyResponse,
   DeleteOneParams,
   DeleteOneResponse,
   GetListParams,
@@ -13,22 +15,36 @@ import {
   UpdateResponse,
 } from "@refinedev/core";
 import { client } from "../render";
-import { MaterialVariables } from "../types/trpc";
+import { MaterialVariables, MaterialUpdateVariables } from "../types/trpc";
 
 export const electronDataProvider: DataProvider = {
   getList: async <TData extends BaseRecord = BaseRecord>({
     resource,
     pagination,
-    filters
+    filters,
+    sorters
   }: GetListParams): Promise<GetListResponse<TData>> => {
     const offset = (pagination?.currentPage! - 1) * pagination?.pageSize!;
 
     let searchTerm : string | undefined;
+    let categoryId : string | undefined;
+
     filters?.forEach((filter)=> {
       if('field' in filter && filter.field === 'name'){
         searchTerm = filter.value as string
       }
+      if('field' in filter && filter.field === 'categoryId'){
+        categoryId = filter.value as string
+      }
     })
+
+    let sortBy : { field: string, order: 'asc' | 'desc' } | undefined;
+    if (sorters && sorters.length > 0) {
+      sortBy = {
+        field: sorters[0].field,
+        order: sorters[0].order
+      };
+    }
 
 
     switch (resource) {
@@ -38,8 +54,11 @@ export const electronDataProvider: DataProvider = {
             offset,
             limit: pagination?.pageSize || 10,
           },
-          search : searchTerm
+          search : searchTerm,
+          categoryId,
+          sortBy
         });
+        console.log(categoryId);
         return {
           data: response.materials as unknown as TData[],
           total: response.total,
@@ -90,11 +109,41 @@ export const electronDataProvider: DataProvider = {
   },
 
   update: async <TData extends BaseRecord = BaseRecord, TVariables = {}>({ resource, id, variables }: UpdateParams<TVariables>): Promise<UpdateResponse<TData>> => {
-    throw new Error("update not implemented");
+    switch (resource) {
+      case "materials": {
+        const result = await client.materials.update.mutate({
+          id: id as string,
+          ...(variables as any)
+        } as MaterialUpdateVariables);
+        return {
+          data: result as unknown as TData,
+        };
+      }
+      default:
+        throw new Error("update not implemented for this resource");
+    }
   },
 
-  deleteOne: async <TData extends BaseRecord = BaseRecord>({ resource, id }: DeleteOneParams): Promise<DeleteOneResponse<TData>> => {
-    throw new Error("deleteOne not implemented");
+  deleteOne: async <TData extends BaseRecord = BaseRecord, TVariables = {}>({ resource, id }: DeleteOneParams<TVariables>): Promise<DeleteOneResponse<TData>> => {
+    switch (resource) {
+      case "materials": {
+        await client.materials.delete.mutate({ id: id as string });
+        return { data: { id } as unknown as TData };
+      }
+      default:
+        throw new Error("deleteOne not implemented for this resource");
+    }
+  },
+
+  deleteMany: async <TData extends BaseRecord = BaseRecord, TVariables = {}>({ resource, ids }: DeleteManyParams<TVariables>): Promise<DeleteManyResponse<TData>> => {
+    switch (resource) {
+      case "materials": {
+        await client.materials.deleteMany.mutate({ ids: ids.map(String) });
+        return { data: ids.map(id => ({ id })) as unknown as TData[] };
+      }
+      default:
+        throw new Error("deleteMany not implemented for this resource");
+    }
   },
 
   getApiUrl: () => "electron://trpc",

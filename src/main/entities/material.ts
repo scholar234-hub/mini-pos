@@ -16,6 +16,9 @@
     @Column({ type: 'text' })
     unit!: string
 
+    @Column({ type: 'integer', default: 0 })
+    price!: number
+
     @ManyToOne(() => Material_Category, (category) => category.materials, { nullable: false })
     @JoinColumn({ name: 'categoryId' })
     category!: Material_Category

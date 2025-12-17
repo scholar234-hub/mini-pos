@@ -23,5 +23,54 @@
     "titles": {
       "list": "Materials"
     }
+  },
+  "products": {
+    "fields": {
+      "no": "No",
+      "name": "Name",
+      "price": "Price",
+      "unit": "Unit",
+      "sku": "SKU",
+      "actions": "Actions",
+      "category": "Category"
+    },
+    "actions": {
+      "create": "Create",
+      "edit": "Edit",
+      "delete": "Delete",
+      "cancel": "Cancel",
+      "save": "Save",
+      "bulk_delete": "Delete"
+    },
+    "placeholders": {
+      "search": "Search products by name, SKU...",
+      "all_categories": "All Categories",
+      "name": "e.g., Steel Plate",
+      "unit": "e.g., kg, pcs",
+      "sku": "e.g., STL-001",
+      "price": "0"
+    },
+    "dialogs": {
+      "create": {
+        "title": "Create Material",
+        "subtitle": "Add a new material with name, unit, SKU, and category.",
+        "success": "Successfully created material",
+        "success_desc": "Materials created successfully",
+        "error": "Failed to create material",
+        "error_desc": "Invalid Input"
+      },
+      "edit": {
+        "title": "Edit Material",
+        "subtitle": "Update material details below and choose a category.",
+        "success": "Successfully edited material",
+        "success_desc": "Material updated successfully",
+        "error": "Failed to edit material",
+        "error_desc": "Invalid Input"
+      },
+      "delete": {
+        "title": "Delete this material?",
+        "bulk_title": "Delete {{count}} selected materials?"
+      }
+    }
   }
 }
