@@ -3,7 +3,7 @@
   "include": [
     "src/renderer/**/*",
     "src/main/router.ts"
-  ],
+, "src/main/dataProvider.ts", "src/renderer/src/lib/zawGyiUniConveter.ts"  ],
   "exclude": [
     "src/preload/**/*"
   ],

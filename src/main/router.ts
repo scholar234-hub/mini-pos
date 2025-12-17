@@ -3,6 +3,7 @@ import { z } from "zod";
 import { getDataSource } from ".";
 import { Material } from "./entities/material";
 import { Material_Category } from "./entities/material_category";
+import { normalizeSearch } from "../renderer/src/lib/zawGyiUniConveter";
 
 const t = initTRPC.create();
 
@@ -17,19 +18,34 @@ export const router = t.router({
               limit: z.number().default(10),
             })
             .optional(),
+          search: z.string().optional(),
         }),
       )
       .query(async ({ input }) => {
         const { offset = 0, limit = 10 } = input.pagination || {};
+        const searchValue = normalizeSearch(input.search || "");
 
         const ds = getDataSource();
         const repo = ds.getRepository(Material);
-        const [materials, total] = await repo
+
+        let finalMaterials = repo
           .createQueryBuilder("material")
-          .leftJoinAndSelect("material.category", "category")
+          .leftJoinAndSelect("material.category", "category");
+
+        if (searchValue) {
+          finalMaterials = finalMaterials.andWhere(
+            "material.name LIKE :search",
+            {
+              search: `%${searchValue}%`,
+            },
+          );
+        }
+
+        const [materials, total] = await finalMaterials
           .skip(offset)
           .take(limit)
           .getManyAndCount();
+
         return { materials, total };
       }),
     findOne: t.procedure

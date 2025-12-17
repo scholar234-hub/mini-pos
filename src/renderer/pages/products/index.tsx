@@ -25,7 +25,7 @@ import { MaterialVariables } from "@renderer/types/trpc";
 
 export default function MaterialsList(): React.ReactElement {
   // Bind DataGrid to the 'materials' resource and enable simple "contains name" search
-  const { dataGridProps, search } = useDataGrid<
+  const { dataGridProps, search, currentPage, pageSize } = useDataGrid<
     MaterialVariables,
     HttpError,
     Partial<MaterialVariables>
@@ -39,12 +39,12 @@ export default function MaterialsList(): React.ReactElement {
       },
     ],
     filters: {
-      mode: "off",
+      mode: "server",
     },
     pagination: {
       mode: "server",
-      pageSize: 10, // ✅ Explicitly set to 10
       currentPage: 1,
+      pageSize: 10,
     },
   });
 
@@ -54,8 +54,6 @@ export default function MaterialsList(): React.ReactElement {
 
   // True when at least one row is selected
   const hasSelected = selectedRowKeys.length > 0;
-
-  // pagination
 
   const { rowCount, paginationModel, onPaginationModelChange } =
     dataGridProps as {
@@ -85,7 +83,7 @@ export default function MaterialsList(): React.ReactElement {
         const localIndex =
           params.api.getRowIndexRelativeToVisibleRows(params.id) ?? 0;
 
-        return paginationModel.page * paginationModel.pageSize + localIndex + 1;
+        return (Number(currentPage) - 1) * Number(pageSize) + localIndex + 1;
       },
     },
     { field: "name", headerName: "Name", minWidth: 60, flex: 0.2 },
@@ -174,6 +172,14 @@ export default function MaterialsList(): React.ReactElement {
         disableColumnResize
         showCellVerticalBorder
         showColumnVerticalBorder
+        sortingMode="server"
+        filterMode="server"
+        slotProps={{
+          toolbar: {
+            showQuickFilter: false,
+            quickFilterProps: { debounceMs: 250},
+          },
+        }}
         sx={{
           fontSize: 13,
           "& .MuiDataGrid-columnHeaders": { fontSize: 12 },

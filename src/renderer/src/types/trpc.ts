@@ -1,6 +1,5 @@
 import { inferRouterInputs, inferRouterOutputs } from '@trpc/server';
-import { AppRouter } from 'src/main/router';
-
+import { AppRouter } from '../../../main/router';
 
 
 export type MaterialVariables = inferRouterInputs<AppRouter>['materials']['create']

@@ -1,6 +1,15 @@
 {
   "extends": "@electron-toolkit/tsconfig/tsconfig.node.json",
-  "include": ["electron.vite.config.*", "src/main/**/*", "src/preload/**/*"],
+  "include": [
+    "electron.vite.config.*",
+    "src/main/**/*",
+    "src/preload/**/*",
+    "src/renderer/src/lib/dataProvider.ts",
+    "src/renderer/src/lib/zawGyiUniConveter.ts",
+    "src/renderer/src/types/**/*",
+    "src/renderer/src/render.ts",
+    "src/shared/**/*"
+  ],
   "compilerOptions": {
     "composite": true,
     "types": ["electron-vite/node"],
