@@ -3,7 +3,12 @@ import { TextField, MenuItem, TextFieldProps } from '@mui/material'
 import { useSelect } from '@refinedev/core'
 import { MaterialCategoryVariables } from '@renderer/types/trpc'
 
-export const MaterialCategorySelect = React.forwardRef<HTMLDivElement, TextFieldProps>((props, ref) => {
+export type MaterialCategorySelectProps = TextFieldProps & {
+  showAll?: boolean
+}
+
+export const MaterialCategorySelect = React.forwardRef<HTMLDivElement, MaterialCategorySelectProps>((props, ref) => {
+  const { showAll, placeholder, ...rest } = props
   const { options = [] } = useSelect<MaterialCategoryVariables>({
     resource: 'material-category',
     optionLabel: 'name',
@@ -17,11 +22,11 @@ export const MaterialCategorySelect = React.forwardRef<HTMLDivElement, TextField
       size="small"
       fullWidth
       variant="outlined"
-      {...props}
+      {...rest}
       ref={ref}
     >
-      <MenuItem value="" disabled sx={{ color: '#94a3b8' }}>
-        Select category
+      <MenuItem value="" disabled={!showAll} sx={{ color: '#94a3b8' }}>
+        {placeholder || (showAll ? "All Categories" : "Select category")}
       </MenuItem>
       {options.map((category) => (
         <MenuItem

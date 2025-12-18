@@ -3,20 +3,13 @@ import { app, shell, BrowserWindow } from 'electron'
 import { join } from 'path'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
 import icon from '../../resources/icon.png?asset'
-import { DataSource } from 'typeorm'
 import { createDataSource } from './db/data-source'
 import { seedFromJson } from './db/seeder'
 import { createIPCHandler } from 'trpc-electron/main'
-import { router } from './router'
+import { appRouter } from './router'
+import { setDataSource, AppDataSource } from './datasource-manager'
 
-export let AppDataSource: DataSource;
-
-export const getDataSource = (): DataSource => {
-  if (!AppDataSource || !AppDataSource.isInitialized) {
-    throw new Error('Data source not initialized')
-  }
-  return AppDataSource
-}
+export { getDataSource } from './datasource-manager'
 
 function createWindow(): void {
   const mainWindow = new BrowserWindow({
@@ -36,7 +29,7 @@ function createWindow(): void {
     mainWindow.show()
   })
 
-  createIPCHandler({ router, windows: [mainWindow] })
+  createIPCHandler({ router: appRouter, windows: [mainWindow] })
 
   mainWindow.webContents.setWindowOpenHandler((details) => {
     shell.openExternal(details.url)
@@ -63,24 +56,29 @@ app.whenReady().then(async () => {
 
   // Initialize DB FIRST
   try {
-    if (!AppDataSource || !AppDataSource.isInitialized) {
       console.log('Initializing DataSource...')
-      AppDataSource = createDataSource(join(app.getPath('userData'), 'pos.sqlite'))
-      await AppDataSource.initialize()
+      const ds = createDataSource(join(app.getPath('userData'), 'pos.sqlite'))
+      await ds.initialize()
+      setDataSource(ds)
       
+      // Cleanup removed tables
+      const queryRunner = ds.createQueryRunner();
+      await queryRunner.query('DROP TABLE IF EXISTS purchase_order_item');
+      await queryRunner.query('DROP TABLE IF EXISTS purchase_order');
+      await queryRunner.release();
+
       console.log('Synchronizing database...')
-      await AppDataSource.synchronize()
+      await ds.synchronize()
       
       console.log('Seeding database...')
-      await seedFromJson(AppDataSource)
+      await seedFromJson(ds)
 
       if (!is.dev) {
         console.log('Running migrations...')
-        await AppDataSource.runMigrations()
+        await ds.runMigrations()
       }
 
       console.log('DB initialized successfully')
-    }
   } catch (err) {
     console.error('DB init failed:', err)
     // Create window anyway for error display

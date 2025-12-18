@@ -13,7 +13,7 @@ import {
 } from '@mui/material'
 import { BaseKey, useTranslate } from '@refinedev/core'
 import { useForm } from '@refinedev/react-hook-form'
-import {  MaterialVariables } from '@renderer/types/trpc'
+import {  MaterialUpdateVariables } from '@renderer/types/trpc'
 import React from 'react'
 import { MaterialCategorySelect } from '../../components/MaterialCategorySelect'
 
@@ -28,7 +28,7 @@ const EditProduct: React.FC<EditProductProps> = ({ id }) => {
     refineCore: { onFinish, query },
     register,
     handleSubmit
-  } = useForm<MaterialVariables>({
+  } = useForm<MaterialUpdateVariables>({
     refineCoreProps: {
       resource: 'materials',
       action: 'edit',
@@ -103,40 +103,6 @@ const EditProduct: React.FC<EditProductProps> = ({ id }) => {
             />
 
             <TextField
-              label={t('products.fields.sku')}
-              size="small"
-              fullWidth
-              variant="outlined"
-              {...register('sku')}
-              defaultValue={defaultValue?.sku ?? ''}
-            />
-
-            <TextField
-              label={t('products.fields.price')}
-              type="number"
-              size="small"
-              fullWidth
-              variant="outlined"
-              {...register('price', { valueAsNumber: true })}
-              defaultValue={defaultValue?.price ?? 0}
-            />
-
-            <TextField
-              select
-              label={t('products.fields.currency')}
-              size="small"
-              fullWidth
-              variant="outlined"
-              {...register('currency')}
-              defaultValue={defaultValue?.currency ?? 'MMK'}
-            >
-                <MenuItem value="MMK">MMK</MenuItem>
-                <MenuItem value="USD">USD</MenuItem>
-                <MenuItem value="THB">THB</MenuItem>
-                <MenuItem value="CNY">CNY</MenuItem>
-            </TextField>
-
-            <TextField
               label={t('products.fields.unit')}
               size="small"
               fullWidth
@@ -145,8 +111,50 @@ const EditProduct: React.FC<EditProductProps> = ({ id }) => {
               defaultValue={defaultValue?.unit}
             />
 
+            <TextField
+              label={t('products.fields.sku')}
+              size="small"
+              fullWidth
+              variant="outlined"
+              {...register('sku')}
+              defaultValue={defaultValue?.sku ?? ''}
+            />
+
+            <input type="hidden" value="INDIVIDUAL" {...register('prices.0.sellerType')} />
+            <TextField
+              label={t('products.fields.individual')}
+              type="number"
+              size="small"
+              fullWidth
+              variant="outlined"
+              {...register('prices.0.pricePerUnit', { valueAsNumber: true })}
+              defaultValue={defaultValue?.prices?.find((p: any) => p.sellerType === 'INDIVIDUAL')?.pricePerUnit ?? ''}
+            />
+
+            <input type="hidden" value="COLLECTOR" {...register('prices.1.sellerType')} />
+            <TextField
+              label={t('products.fields.collector')}
+              type="number"
+              size="small"
+              fullWidth
+              variant="outlined"
+              {...register('prices.1.pricePerUnit', { valueAsNumber: true })}
+              defaultValue={defaultValue?.prices?.find((p: any) => p.sellerType === 'COLLECTOR')?.pricePerUnit ?? ''}
+            />
+
+            <input type="hidden" value="WHOLESALER" {...register('prices.2.sellerType')} />
+            <TextField
+              label={t('products.fields.whole_sale')}
+              type="number"
+              size="small"
+              fullWidth
+              variant="outlined"
+              {...register('prices.2.pricePerUnit', { valueAsNumber: true })}
+              defaultValue={defaultValue?.prices?.find((p: any) => p.sellerType === 'WHOLESALER')?.pricePerUnit ?? ''}
+            />
+
             <MaterialCategorySelect
-              defaultValue={defaultValue?.categoryId ?? ''}
+              defaultValue={(defaultValue as any)?.categoryId ?? (defaultValue as any)?.category?.id ?? ''}
               {...register('categoryId')}
             />
           </Box>

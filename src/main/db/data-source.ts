@@ -1,6 +1,5 @@
 import { DataSource } from 'typeorm'
-import { Material } from '../entities/material'
-import { Material_Category } from '../entities/material_category'
+import { DailyPrice, Material, Material_Category } from '../entities/material'
 
 export const createDataSource = (databasePath: string): DataSource =>
   new DataSource({
@@ -8,7 +7,7 @@ export const createDataSource = (databasePath: string): DataSource =>
     database: databasePath,
     synchronize: true,
     logging: false,
-    entities: [Material, Material_Category],
+    entities: [Material, Material_Category , DailyPrice],
     migrations: [],
     subscribers: []
   })

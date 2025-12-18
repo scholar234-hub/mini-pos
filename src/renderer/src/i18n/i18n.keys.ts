@@ -34,6 +34,10 @@ export type TranslationKeys = {
       actions: string
       category: string
       currency: string
+      individual: string
+      collector: string
+      whole_sale: string
+      stock: string
     }
     actions: {
       create: string
@@ -72,6 +76,8 @@ export type TranslationKeys = {
       delete: {
         title: string
         bulk_title: string
+        success: string
+        success_desc: string
       }
     }
   }

@@ -2,7 +2,6 @@ import * as React from 'react'
 import {
   Button,
   TextField,
-  MenuItem,
   Dialog,
   DialogTitle,
   DialogContent,
@@ -104,30 +103,36 @@ export default function ProductCreateButton(): React.ReactElement {
               {...register('sku')}
             />
 
+            {/* Prices for each seller type */}
+            <input type="hidden" value="INDIVIDUAL" {...register('prices.0.sellerType')} />
             <TextField
-              label={t('products.fields.price')}
-              placeholder={t('products.placeholders.price')}
+              label={t('products.fields.individual')}
               type="number"
               size="small"
               fullWidth
               variant="outlined"
-              {...register('price', { valueAsNumber: true })}
+              {...register('prices.0.pricePerUnit', { valueAsNumber: true })}
             />
 
+            <input type="hidden" value="COLLECTOR" {...register('prices.1.sellerType')} />
             <TextField
-              select
-              label={t('products.fields.currency')}
-              defaultValue="MMK"
+              label={t('products.fields.collector')}
+              type="number"
               size="small"
               fullWidth
               variant="outlined"
-              {...register('currency')}
-            >
-                <MenuItem value="MMK">MMK</MenuItem>
-                <MenuItem value="USD">USD</MenuItem>
-                <MenuItem value="THB">THB</MenuItem>
-                <MenuItem value="CNY">CNY</MenuItem>
-            </TextField>
+              {...register('prices.1.pricePerUnit', { valueAsNumber: true })}
+            />
+
+            <input type="hidden" value="WHOLESALER" {...register('prices.2.sellerType')} />
+            <TextField
+              label={t('products.fields.whole_sale')}
+              type="number"
+              size="small"
+              fullWidth
+              variant="outlined"
+              {...register('prices.2.pricePerUnit', { valueAsNumber: true })}
+            />
 
             <MaterialCategorySelect
               defaultValue=""

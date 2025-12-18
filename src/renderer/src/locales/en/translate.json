@@ -33,7 +33,11 @@
       "sku": "SKU",
       "actions": "Actions",
       "category": "Category",
-      "currency": "Currency"
+      "currency": "Currency",
+      "individual": "Individual",
+      "collector": "Collector",
+      "whole_sale": "Whole Sale",
+      "stock": "Stock"
     },
     "actions": {
       "create": "Create",
@@ -71,7 +75,9 @@
       },
       "delete": {
         "title": "Delete this material?",
-        "bulk_title": "Delete {{count}} selected materials?"
+        "bulk_title": "Delete {{count}} selected materials?",
+        "success": "Successfully deleted materials",
+        "success_desc": "Materials deleted successfully"
       }
     }
   }

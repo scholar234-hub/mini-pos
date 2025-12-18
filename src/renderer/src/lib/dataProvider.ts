@@ -46,7 +46,6 @@ export const electronDataProvider: DataProvider = {
       };
     }
 
-
     switch (resource) {
       case "materials": {
         const response = await client.materials.list.query({
@@ -58,7 +57,6 @@ export const electronDataProvider: DataProvider = {
           categoryId,
           sortBy
         });
-        console.log(categoryId);
         return {
           data: response.materials as unknown as TData[],
           total: response.total,

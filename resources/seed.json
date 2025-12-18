@@ -1,460 +1,65 @@
 {
   "materialCategories": [
-    {
-      "name": "သတ္တု",
-      "description": "သံ၊ ခဲ နှင့် ယေဘူယျ သတ္တုပစ္စည်းများ",
-      "skuPrefix": "MET"
-    },
-    {
-      "name": "ကြေးနီ",
-      "description": "ကြေးနီအမျိုးအစားစုံနှင့် ခေါင်းပြားများ",
-      "skuPrefix": "CUP"
-    },
-    {
-      "name": "ပလပ်စတစ်",
-      "description": "ပိုက်၊ ပုလင်း၊ ပိန္နဲ၊ ပိုက်ပျော့ နှင့် ဖော့များ",
-      "skuPrefix": "PLA"
-    },
-    {
-      "name": "အီလက်ထရောနစ်",
-      "description": "ဘုတ်ပြား၊ ဝါယာ၊ ဘက်ထရီ၊ ကွန်ပျူတာ အစိတ်အပိုင်းများ",
-      "skuPrefix": "ELE"
-    },
-    {
-      "name": "စက္ကူ",
-      "description": "ဂျာနယ်၊ စာအုပ်၊ ကာဘို၊ စက္ကူပွ",
-      "skuPrefix": "PAP"
-    },
-    {
-      "name": "သစ်သား",
-      "description": "သစ်သား၊ အထပ်သား",
-      "skuPrefix": "WOO"
-    }
+    { "name": "သတ္တု", "skuPrefix": "MET", "description": "သံ၊ ခဲ နှင့် ယေဘူယျ သတ္တုပစ္စည်းများ" },
+    { "name": "ကြေးနီ", "skuPrefix": "CUP", "description": "ကြေးနီအမျိုးအစားစုံနှင့် ခေါင်းပြားများ" },
+    { "name": "ပလပ်စတစ်", "skuPrefix": "PLA", "description": "ပိုက်၊ ပုလင်း၊ ပိန္နဲ၊ ပိုက်ပျော့ နှင့် ဖော့များ" },
+    { "name": "အီလက်ထရောနစ်", "skuPrefix": "ELE", "description": "ဘုတ်ပြား၊ ဝါယာ၊ ဘက်ထရီ၊ ကွန်ပျူတာ အစိတ်အပိုင်းများ" },
+    { "name": "စက္ကူ", "skuPrefix": "PAP", "description": "ဂျာနယ်၊ စာအုပ်၊ ကာဘို၊ စက္ကူပွ" },
+    { "name": "သစ်သား", "skuPrefix": "WOO", "description": "သစ်သား၊ အထပ်သား" }
   ],
   "materials": [
-    {
-      "name": "သံချောင်း",
-      "unit": "viss",
-      "price": 2800,
-      "currency": "MMK",
-      "sku": "MET-001",
-      "category": "သတ္တု"
-    },
-    {
-      "name": "သံတူ",
-      "unit": "viss",
-      "price": 2400,
-      "currency": "MMK",
-      "sku": "MET-002",
-      "category": "သတ္တု"
-    },
-    {
-      "name": "သံပုံး",
-      "unit": "viss",
-      "price": 1800,
-      "currency": "MMK",
-      "sku": "MET-003",
-      "category": "သတ္တု"
-    },
-    {
-      "name": "အိုး/အိုးကြမ်း",
-      "unit": "viss",
-      "price": 3200,
-      "currency": "MMK",
-      "sku": "MET-004",
-      "category": "သတ္တု"
-    },
-    {
-      "name": "အိုးခြောက်",
-      "unit": "viss",
-      "price": 3500,
-      "currency": "MMK",
-      "sku": "MET-005",
-      "category": "သတ္တု"
-    },
-    {
-      "name": "စက်ဘီး (အလုံး)",
-      "unit": "piece",
-      "price": 45000,
-      "currency": "MMK",
-      "sku": "MET-006",
-      "category": "သတ္တု"
-    },
-    {
-      "name": "ခဲဘုတ်",
-      "unit": "viss",
-      "price": 4200,
-      "currency": "MMK",
-      "sku": "MET-007",
-      "category": "သတ္တု"
-    },
-    {
-      "name": "အလူမီနီယမ်/သံသန့်",
-      "unit": "viss",
-      "price": 5500,
-      "currency": "MMK",
-      "sku": "MET-008",
-      "category": "သတ္တု"
-    },
-    {
-      "name": "ဗီအီး ၃ ချောင်း",
-      "unit": "viss",
-      "price": 2600,
-      "currency": "MMK",
-      "sku": "MET-009",
-      "category": "သတ္တု"
-    },
-    {
-      "name": "ချတံ",
-      "unit": "viss",
-      "price": 2100,
-      "currency": "MMK",
-      "sku": "MET-010",
-      "category": "သတ္တု"
-    },
-    {
-      "name": "သံတိုင်ကီ",
-      "unit": "viss",
-      "price": 15000,
-      "currency": "MMK",
-      "sku": "MET-011",
-      "category": "သတ္တု"
-    },
-    {
-      "name": "ကလပ်",
-      "unit": "viss",
-      "price": 3800,
-      "currency": "MMK",
-      "sku": "MET-012",
-      "category": "သတ္တု"
-    },
-    {
-      "name": "ကြေးနီ (ယေဘူယျ)",
-      "unit": "viss",
-      "price": 38000,
-      "currency": "MMK",
-      "sku": "CUP-001",
-      "category": "ကြေးနီ"
-    },
-    {
-      "name": "ခေါင်းပြားကြီး",
-      "unit": "viss",
-      "price": 42000,
-      "currency": "MMK",
-      "sku": "CUP-002",
-      "category": "ကြေးနီ"
-    },
-    {
-      "name": "ခေါင်းပြားလတ်",
-      "unit": "viss",
-      "price": 40000,
-      "currency": "MMK",
-      "sku": "CUP-003",
-      "category": "ကြေးနီ"
-    },
-    {
-      "name": "ခေါင်းပြားသေး",
-      "unit": "viss",
-      "price": 36000,
-      "currency": "MMK",
-      "sku": "CUP-004",
-      "category": "ကြေးနီ"
-    },
-    {
-      "name": "မာကြီး",
-      "unit": "viss",
-      "price": 32000,
-      "currency": "MMK",
-      "sku": "CUP-005",
-      "category": "ကြေးနီ"
-    },
-    {
-      "name": "မာလတ်",
-      "unit": "viss",
-      "price": 28000,
-      "currency": "MMK",
-      "sku": "CUP-006",
-      "category": "ကြေးနီ"
-    },
-    {
-      "name": "တွတ် (ကြေးနီဝါယာ)",
-      "unit": "viss",
-      "price": 34000,
-      "currency": "MMK",
-      "sku": "CUP-007",
-      "category": "ကြေးနီ"
-    },
-    {
-      "name": "ပိန်း (ကြေးနီကွိုင်)",
-      "unit": "viss",
-      "price": 35000,
-      "currency": "MMK",
-      "sku": "CUP-008",
-      "category": "ကြေးနီ"
-    },
-    {
-      "name": "တန်ခေါင် (အိုး)",
-      "unit": "viss",
-      "price": 25000,
-      "currency": "MMK",
-      "sku": "CUP-009",
-      "category": "ကြေးနီ"
-    },
-    {
-      "name": "ဗျစ်",
-      "unit": "viss",
-      "price": 29000,
-      "currency": "MMK",
-      "sku": "CUP-010",
-      "category": "ကြေးနီ"
-    },
-    {
-      "name": "စို့",
-      "unit": "viss",
-      "price": 31000,
-      "currency": "MMK",
-      "sku": "CUP-011",
-      "category": "ကြေးနီ"
-    },
-    {
-      "name": "PVC ပိုက်",
-      "unit": "viss",
-      "price": 1200,
-      "currency": "MMK",
-      "sku": "PLA-001",
-      "category": "ပလပ်စတစ်"
-    },
-    {
-      "name": "ပုလင်းကြည်",
-      "unit": "viss",
-      "price": 950,
-      "currency": "MMK",
-      "sku": "PLA-002",
-      "category": "ပလပ်စတစ်"
-    },
-    {
-      "name": "ပုလင်းစိမ်း",
-      "unit": "viss",
-      "price": 850,
-      "currency": "MMK",
-      "sku": "PLA-003",
-      "category": "ပလပ်စတစ်"
-    },
-    {
-      "name": "ပိုက်ပျော့",
-      "unit": "viss",
-      "price": 1100,
-      "currency": "MMK",
-      "sku": "PLA-004",
-      "category": "ပလပ်စတစ်"
-    },
-    {
-      "name": "ပိန္နဲ",
-      "unit": "viss",
-      "price": 1300,
-      "currency": "MMK",
-      "sku": "PLA-005",
-      "category": "ပလပ်စတစ်"
-    },
-    {
-      "name": "မုန့်အိတ်",
-      "unit": "viss",
-      "price": 400,
-      "currency": "MMK",
-      "sku": "PLA-006",
-      "category": "ပလပ်စတစ်"
-    },
-    {
-      "name": "ဖော့စံပီ",
-      "unit": "viss",
-      "price": 3200,
-      "currency": "MMK",
-      "sku": "PLA-007",
-      "category": "ပလပ်စတစ်"
-    },
-    {
-      "name": "ဖော့စက္ကူ",
-      "unit": "viss",
-      "price": 3000,
-      "currency": "MMK",
-      "sku": "PLA-008",
-      "category": "ပလပ်စတစ်"
-    },
-    {
-      "name": "ကွန်ပျူတာ (အလုံး)",
-      "unit": "piece",
-      "price": 65000,
-      "currency": "MMK",
-      "sku": "ELE-001",
-      "category": "အီလက်ထရောနစ်"
-    },
-    {
-      "name": "စလောင်း",
-      "unit": "piece",
-      "price": 15000,
-      "currency": "MMK",
-      "sku": "ELE-002",
-      "category": "အီလက်ထရောနစ်"
-    },
-    {
-      "name": "ဘက်ထရီ",
-      "unit": "viss",
-      "price": 8500,
-      "currency": "MMK",
-      "sku": "ELE-003",
-      "category": "အီလက်ထရောနစ်"
-    },
-    {
-      "name": "ကြိုးတို",
-      "unit": "viss",
-      "price": 4500,
-      "currency": "MMK",
-      "sku": "ELE-004",
-      "category": "အီလက်ထရောနစ်"
-    },
-    {
-      "name": "စက်ကွိုင်",
-      "unit": "viss",
-      "price": 12000,
-      "currency": "MMK",
-      "sku": "ELE-005",
-      "category": "အီလက်ထရောနစ်"
-    },
-    {
-      "name": "သံပတ်စက်ကွိုင်",
-      "unit": "viss",
-      "price": 11000,
-      "currency": "MMK",
-      "sku": "ELE-006",
-      "category": "အီလက်ထရောနစ်"
-    },
-    {
-      "name": "CD",
-      "unit": "piece",
-      "price": 50,
-      "currency": "MMK",
-      "sku": "ELE-007",
-      "category": "အီလက်ထရောနစ်"
-    },
-    {
-      "name": "ဖြုတ်စ/ကွဲပြား (ဘုတ်)",
-      "unit": "viss",
-      "price": 9500,
-      "currency": "MMK",
-      "sku": "ELE-008",
-      "category": "အီလက်ထရောနစ်"
-    },
-    {
-      "name": "DVD",
-      "unit": "piece",
-      "price": 70,
-      "currency": "MMK",
-      "sku": "ELE-009",
-      "category": "အီလက်ထရောနစ်"
-    },
-    {
-      "name": "ရှူးခြမ်း (အသေးစား)",
-      "unit": "viss",
-      "price": 1200,
-      "currency": "MMK",
-      "sku": "ELE-010",
-      "category": "အီလက်ထရောနစ်"
-    },
-    {
-      "name": "ရှူးသန့် (သန့်ရှင်းသော)",
-      "unit": "viss",
-      "price": 1800,
-      "currency": "MMK",
-      "sku": "ELE-011",
-      "category": "အီလက်ထရောနစ်"
-    },
-    {
-      "name": "ဂျာနယ် A",
-      "unit": "viss",
-      "price": 1200,
-      "currency": "MMK",
-      "sku": "PAP-001",
-      "category": "စက္ကူ"
-    },
-    {
-      "name": "ဂျာနယ် B",
-      "unit": "viss",
-      "price": 1000,
-      "currency": "MMK",
-      "sku": "PAP-002",
-      "category": "စက္ကူ"
-    },
-    {
-      "name": "ဂျာနယ် C",
-      "unit": "viss",
-      "price": 800,
-      "currency": "MMK",
-      "sku": "PAP-003",
-      "category": "စက္ကူ"
-    },
-    {
-      "name": "ဂျာနယ်/စာအုပ် (ရော)",
-      "unit": "viss",
-      "price": 900,
-      "currency": "MMK",
-      "sku": "PAP-004",
-      "category": "စက္ကူ"
-    },
-    {
-      "name": "ကာဘို (အထူ)",
-      "unit": "viss",
-      "price": 600,
-      "currency": "MMK",
-      "sku": "PAP-005",
-      "category": "စက္ကူ"
-    },
-    {
-      "name": "ပုံပါ (စက္ကူပွ)",
-      "unit": "viss",
-      "price": 500,
-      "currency": "MMK",
-      "sku": "PAP-006",
-      "category": "စက္ကူ"
-    },
-    {
-      "name": "ဆမ",
-      "unit": "viss",
-      "price": 450,
-      "currency": "MMK",
-      "sku": "PAP-007",
-      "category": "စက္ကူ"
-    },
-    {
-      "name": "ဒါတိုး",
-      "unit": "viss",
-      "price": 400,
-      "currency": "MMK",
-      "sku": "PAP-008",
-      "category": "စက္ကူ"
-    },
-    {
-      "name": "ပုဂ္ဂိုလ်",
-      "unit": "viss",
-      "price": 1100,
-      "currency": "MMK",
-      "sku": "PAP-009",
-      "category": "စက္ကူ"
-    },
-    {
-      "name": "ကားအုံး",
-      "unit": "viss",
-      "price": 550,
-      "currency": "MMK",
-      "sku": "PAP-010",
-      "category": "စက္ကူ"
-    },
-    {
-      "name": "အထပ်သား",
-      "unit": "piece",
-      "price": 4500,
-      "currency": "MMK",
-      "sku": "WOO-001",
-      "category": "သစ်သား"
-    }
+    { "sku": "MET-001", "name": "သံချောင်း", "unit": "ပိသာ", "category": "သတ္တု", "prices": { "INDIVIDUAL": 2800, "COLLECTOR": 2950, "WHOLESALER": 3100 } },
+    { "sku": "MET-002", "name": "သံတူ", "unit": "ပိသာ", "category": "သတ္တု", "prices": { "INDIVIDUAL": 2400, "COLLECTOR": 2550, "WHOLESALER": 2700 } },
+    { "sku": "MET-003", "name": "သံပုံး", "unit": "ပိသာ", "category": "သတ္တု", "prices": { "INDIVIDUAL": 1800, "COLLECTOR": 1900, "WHOLESALER": 2050 } },
+    { "sku": "MET-004", "name": "အိုး/အိုးကြမ်း", "unit": "ပိသာ", "category": "သတ္တု", "prices": { "INDIVIDUAL": 3200, "COLLECTOR": 3350, "WHOLESALER": 3500 } },
+    { "sku": "MET-005", "name": "အိုးခြောက်", "unit": "ပိသာ", "category": "သတ္တု", "prices": { "INDIVIDUAL": 3500, "COLLECTOR": 3650, "WHOLESALER": 3800 } },
+    { "sku": "MET-006", "name": "စက်ဘီး (အလုံး)", "unit": "ခု", "category": "သတ္တု", "prices": { "INDIVIDUAL": 45000, "COLLECTOR": 47000, "WHOLESALER": 50000 } },
+    { "sku": "MET-007", "name": "ခဲဘုတ်", "unit": "ပိသာ", "category": "သတ္တု", "prices": { "INDIVIDUAL": 4200, "COLLECTOR": 4350, "WHOLESALER": 4500 } },
+    { "sku": "MET-008", "name": "အလူမီနီယမ်/သံသန့်", "unit": "ပိသာ", "category": "သတ္တု", "prices": { "INDIVIDUAL": 5500, "COLLECTOR": 5700, "WHOLESALER": 6000 } },
+    { "sku": "MET-009", "name": "ဗီအီး ၃ ချောင်း", "unit": "ပိသာ", "category": "သတ္တု", "prices": { "INDIVIDUAL": 2600, "COLLECTOR": 2700, "WHOLESALER": 2850 } },
+    { "sku": "MET-010", "name": "ချတံ", "unit": "ပိသာ", "category": "သတ္တု", "prices": { "INDIVIDUAL": 2100, "COLLECTOR": 2200, "WHOLESALER": 2350 } },
+    { "sku": "MET-011", "name": "သံတိုင်ကီ", "unit": "ပိသာ", "category": "သတ္တု", "prices": { "INDIVIDUAL": 15000, "COLLECTOR": 15500, "WHOLESALER": 16500 } },
+    { "sku": "MET-012", "name": "ကလပ်", "unit": "ပိသာ", "category": "သတ္တု", "prices": { "INDIVIDUAL": 3800, "COLLECTOR": 4000, "WHOLESALER": 4250 } },
+    { "sku": "CUP-001", "name": "ကြေးနီ (ယေဘူယျ)", "unit": "ပိသာ", "category": "ကြေးနီ", "prices": { "INDIVIDUAL": 38000, "COLLECTOR": 39500, "WHOLESALER": 41000 } },
+    { "sku": "CUP-002", "name": "ခေါင်းပြားကြီး", "unit": "ပိသာ", "category": "ကြေးနီ", "prices": { "INDIVIDUAL": 42000, "COLLECTOR": 43500, "WHOLESALER": 45000 } },
+    { "sku": "CUP-003", "name": "ခေါင်းပြားလတ်", "unit": "ပိသာ", "category": "ကြေးနီ", "prices": { "INDIVIDUAL": 40000, "COLLECTOR": 41500, "WHOLESALER": 43000 } },
+    { "sku": "CUP-004", "name": "ခေါင်းပြားသေး", "unit": "ပိသာ", "category": "ကြေးနီ", "prices": { "INDIVIDUAL": 36000, "COLLECTOR": 37500, "WHOLESALER": 39000 } },
+    { "sku": "CUP-005", "name": "မာကြီး", "unit": "ပိသာ", "category": "ကြေးနီ", "prices": { "INDIVIDUAL": 32000, "COLLECTOR": 33000, "WHOLESALER": 35000 } },
+    { "sku": "CUP-006", "name": "မာလတ်", "unit": "ပိသာ", "category": "ကြေးနီ", "prices": { "INDIVIDUAL": 28000, "COLLECTOR": 29000, "WHOLESALER": 31000 } },
+    { "sku": "CUP-007", "name": "တွတ် (ကြေးနီဝါယာ)", "unit": "ပိသာ", "category": "ကြေးနီ", "prices": { "INDIVIDUAL": 34000, "COLLECTOR": 35500, "WHOLESALER": 37000 } },
+    { "sku": "CUP-008", "name": "ပိန်း (ကြေးနီကွိုင်)", "unit": "ပိသာ", "category": "ကြေးနီ", "prices": { "INDIVIDUAL": 35000, "COLLECTOR": 36500, "WHOLESALER": 38000 } },
+    { "sku": "CUP-009", "name": "တန်ခေါင် (အိုး)", "unit": "ပိသာ", "category": "ကြေးနီ", "prices": { "INDIVIDUAL": 25000, "COLLECTOR": 26500, "WHOLESALER": 28000 } },
+    { "sku": "CUP-010", "name": "ဗျစ်", "unit": "ပိသာ", "category": "ကြေးနီ", "prices": { "INDIVIDUAL": 29000, "COLLECTOR": 30500, "WHOLESALER": 32000 } },
+    { "sku": "CUP-011", "name": "စို့", "unit": "ပိသာ", "category": "ကြေးနီ", "prices": { "INDIVIDUAL": 31000, "COLLECTOR": 32500, "WHOLESALER": 34000 } },
+    { "sku": "PLA-001", "name": "PVC ပိုက်", "unit": "ပိသာ", "category": "ပလပ်စတစ်", "prices": { "INDIVIDUAL": 1200, "COLLECTOR": 1300, "WHOLESALER": 1450 } },
+    { "sku": "PLA-002", "name": "ပုလင်းကြည်", "unit": "ပိသာ", "category": "ပလပ်စတစ်", "prices": { "INDIVIDUAL": 950, "COLLECTOR": 1050, "WHOLESALER": 1150 } },
+    { "sku": "PLA-003", "name": "ပုလင်းစိမ်း", "unit": "ပိသာ", "category": "ပလပ်စတစ်", "prices": { "INDIVIDUAL": 850, "COLLECTOR": 950, "WHOLESALER": 1050 } },
+    { "sku": "PLA-004", "name": "ပိုက်ပျော့", "unit": "ပိသာ", "category": "ပလပ်စတစ်", "prices": { "INDIVIDUAL": 1100, "COLLECTOR": 1200, "WHOLESALER": 1350 } },
+    { "sku": "PLA-005", "name": "ပိန္နဲ", "unit": "ပိသာ", "category": "ပလပ်စတစ်", "prices": { "INDIVIDUAL": 1300, "COLLECTOR": 1400, "WHOLESALER": 1550 } },
+    { "sku": "PLA-006", "name": "မုန့်အိတ်", "unit": "ပိသာ", "category": "ပလပ်စတစ်", "prices": { "INDIVIDUAL": 400, "COLLECTOR": 450, "WHOLESALER": 550 } },
+    { "sku": "PLA-007", "name": "ဖော့စံပီ", "unit": "ပိသာ", "category": "ပလပ်စတစ်", "prices": { "INDIVIDUAL": 3200, "COLLECTOR": 3350, "WHOLESALER": 3500 } },
+    { "sku": "PLA-008", "name": "ဖော့စက္ကူ", "unit": "ပိသာ", "category": "ပလပ်စတစ်", "prices": { "INDIVIDUAL": 3000, "COLLECTOR": 3150, "WHOLESALER": 3300 } },
+    { "sku": "ELE-001", "name": "ကွန်ပျူတာ (အလုံး)", "unit": "ခု", "category": "အီလက်ထရောနစ်", "prices": { "INDIVIDUAL": 65000, "COLLECTOR": 68000, "WHOLESALER": 72000 } },
+    { "sku": "ELE-002", "name": "စလောင်း", "unit": "ခု", "category": "အီလက်ထရောနစ်", "prices": { "INDIVIDUAL": 15000, "COLLECTOR": 16000, "WHOLESALER": 18000 } },
+    { "sku": "ELE-003", "name": "ဘက်ထရီ", "unit": "ပိသာ", "category": "အီလက်ထရောနစ်", "prices": { "INDIVIDUAL": 8500, "COLLECTOR": 9000, "WHOLESALER": 10000 } },
+    { "sku": "ELE-004", "name": "ကြိုးတို", "unit": "ပိသာ", "category": "အီလက်ထရောနစ်", "prices": { "INDIVIDUAL": 4500, "COLLECTOR": 4700, "WHOLESALER": 5200 } },
+    { "sku": "ELE-005", "name": "စက်ကွိုင်", "unit": "ပိသာ", "category": "အီလက်ထရောနစ်", "prices": { "INDIVIDUAL": 12000, "COLLECTOR": 12500, "WHOLESALER": 13500 } },
+    { "sku": "ELE-006", "name": "သံပတ်စက်ကွိုင်", "unit": "ပိသာ", "category": "အီလက်ထရောနစ်", "prices": { "INDIVIDUAL": 11000, "COLLECTOR": 11500, "WHOLESALER": 12500 } },
+    { "sku": "ELE-007", "name": "CD", "unit": "ခု", "category": "အီလက်ထရောနစ်", "prices": { "INDIVIDUAL": 50, "COLLECTOR": 60, "WHOLESALER": 80 } },
+    { "sku": "ELE-008", "name": "ဖြုတ်စ/ကွဲပြား (ဘုတ်)", "unit": "ပိသာ", "category": "အီလက်ထရောနစ်", "prices": { "INDIVIDUAL": 9500, "COLLECTOR": 10000, "WHOLESALER": 11000 } },
+    { "sku": "ELE-009", "name": "DVD", "unit": "ခု", "category": "အီလက်ထရောနစ်", "prices": { "INDIVIDUAL": 70, "COLLECTOR": 80, "WHOLESALER": 100 } },
+    { "sku": "ELE-010", "name": "ရှူးခြမ်း (အသေးစား)", "unit": "ပိသာ", "category": "အီလက်ထရောနစ်", "prices": { "INDIVIDUAL": 1200, "COLLECTOR": 1300, "WHOLESALER": 1450 } },
+    { "sku": "ELE-011", "name": "ရှူးသန့် (သန့်ရှင်းသော)", "unit": "ပိသာ", "category": "အီလက်ထရောနစ်", "prices": { "INDIVIDUAL": 1800, "COLLECTOR": 1950, "WHOLESALER": 2100 } },
+    { "sku": "PAP-001", "name": "ဂျာနယ် A", "unit": "ပိသာ", "category": "စက္ကူ", "prices": { "INDIVIDUAL": 1200, "COLLECTOR": 1300, "WHOLESALER": 1400 } },
+    { "sku": "PAP-002", "name": "ဂျာနယ် B", "unit": "ပိသာ", "category": "စက္ကူ", "prices": { "INDIVIDUAL": 1000, "COLLECTOR": 1100, "WHOLESALER": 1200 } },
+    { "sku": "PAP-003", "name": "ဂျာနယ် C", "unit": "ပိသာ", "category": "စက္ကူ", "prices": { "INDIVIDUAL": 800, "COLLECTOR": 900, "WHOLESALER": 1000 } },
+    { "sku": "PAP-004", "name": "ဂျာနယ်/စာအုပ် (ရော)", "unit": "ပိသာ", "category": "စက္ကူ", "prices": { "INDIVIDUAL": 900, "COLLECTOR": 1000, "WHOLESALER": 1150 } },
+    { "sku": "PAP-005", "name": "ကာဘို (အထူ)", "unit": "ပိသာ", "category": "စက္ကူ", "prices": { "INDIVIDUAL": 600, "COLLECTOR": 700, "WHOLESALER": 850 } },
+    { "sku": "PAP-006", "name": "ပုံပါ (စက္ကူပွ)", "unit": "ပိသာ", "category": "စက္ကူ", "prices": { "INDIVIDUAL": 500, "COLLECTOR": 600, "WHOLESALER": 750 } },
+    { "sku": "PAP-007", "name": "ဆမ", "unit": "ပိသာ", "category": "စက္ကူ", "prices": { "INDIVIDUAL": 450, "COLLECTOR": 500, "WHOLESALER": 600 } },
+    { "sku": "PAP-008", "name": "ဒါတိုး", "unit": "ပိသာ", "category": "စက္ကူ", "prices": { "INDIVIDUAL": 400, "COLLECTOR": 450, "WHOLESALER": 550 } },
+    { "sku": "PAP-009", "name": "ပုဂ္ဂိုလ်", "unit": "ပိသာ", "category": "စက္ကူ", "prices": { "INDIVIDUAL": 1100, "COLLECTOR": 1200, "WHOLESALER": 1350 } },
+    { "sku": "PAP-010", "name": "ကားအုံး", "unit": "ပိသာ", "category": "စက္ကူ", "prices": { "INDIVIDUAL": 550, "COLLECTOR": 650, "WHOLESALER": 750 } },
+    { "sku": "WOO-001", "name": "အထပ်သား", "unit": "ခု", "category": "သစ်သား", "prices": { "INDIVIDUAL": 4500, "COLLECTOR": 4800, "WHOLESALER": 5200 } }
   ]
 }

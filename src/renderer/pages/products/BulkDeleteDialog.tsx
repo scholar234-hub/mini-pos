@@ -17,7 +17,13 @@ const BulkDeleteDialog: React.FC<BulkDeleteDialogProps> = ({ ids, disabled, onDe
     mutate(
       {
         resource: 'materials',
-        ids
+        ids,
+        successNotification: () => ({
+          message: t('products.dialogs.delete.success'),
+          description: t('products.dialogs.delete.success_desc'),
+          type: 'success',
+          key: `bulk-delete-materials-${Date.now()}`
+        })
       },
       {
         onSuccess: () => {
