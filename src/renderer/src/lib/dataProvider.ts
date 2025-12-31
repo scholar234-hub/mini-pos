@@ -1,5 +1,7 @@
 import {
   BaseRecord,
+  CreateManyParams,
+  CreateManyResponse,
   CreateParams,
   CreateResponse,
   DataProvider,
@@ -15,7 +17,7 @@ import {
   UpdateResponse,
 } from "@refinedev/core";
 import { client } from "../render";
-import { MaterialVariables, MaterialUpdateVariables } from "../types/trpc";
+import { MaterialVariables, MaterialUpdateVariables, MaterialCreateManyVariables } from "../types/trpc";
 
 export const electronDataProvider: DataProvider = {
   getList: async <TData extends BaseRecord = BaseRecord>({
@@ -69,6 +71,13 @@ export const electronDataProvider: DataProvider = {
           total: response.total,
         } as GetListResponse<TData>;
       }
+      case "customerType": {
+        const response = await client.customerType.list.query();
+        return {
+          data: response as unknown as TData[],
+          total: response.length,
+        } as GetListResponse<TData>;
+      }
       default:
         // Fallback for unknown resources
         return {
@@ -103,6 +112,24 @@ export const electronDataProvider: DataProvider = {
       }
       default:
         throw new Error("create not implemented for this resource");
+    }
+  },
+
+  createMany: async <TData extends BaseRecord = BaseRecord, TVariables = {}>({
+    resource,
+    variables,
+  }: CreateManyParams<TVariables>): Promise<CreateManyResponse<TData>> => {
+    switch (resource) {
+      case "materials": {
+        const result = await client.materials.createMany.mutate(
+          variables as unknown as MaterialCreateManyVariables,
+        );
+        return {
+          data: result as unknown as TData[],
+        };
+      }
+      default:
+        throw new Error("createMany not implemented for this resource");
     }
   },
 

@@ -1,40 +1,27 @@
-// Materials list page: shows a grid of materials with search, multi-select delete, and create dialog
 import React from "react";
-// Refine MUI hook to wire DataGrid with server-side data and search
 import { useDataGrid } from "@refinedev/mui";
-// MUI X DataGrid for tabular display
 import {
   DataGrid,
-  GridColDef,
   GridRowSelectionModel,
-  GridPaginationModel,
-  GridCallbackDetails,
 } from "@mui/x-data-grid";
-// App model types
-// Refine core: error type and bulk delete mutation
-import { HttpError, useSelect, useTranslate } from "@refinedev/core";
-// MUI UI elements and icons
-import {
-  IconButton,
-  Box,
-  InputBase,
-  Button,
-  MenuItem,
-  TextField,
-} from "@mui/material";
-import { Search as SearchIcon, Close as ClearIcon } from "@mui/icons-material";
-import ProductCreateButton from "./CreateProduct";
-import EditProduct from "./EditProduct";
-import DeleteProductButton from "./DeleteProduct";
-import BulkDeleteDialog from "./BulkDeleteDialog";
+import { HttpError, useTranslate } from "@refinedev/core";
+import { Box } from "@mui/material";
+import { SearchBar } from "@components/SearchBar";
+import { CategoryFilter } from "@components/CategoryFilter";
+import ProductCreateButton from "@components/products/CreateProduct";
+import BulkDeleteDialog from "@components/products/BulkDeleteDialog";
+import { PurchaseOrderExport } from "@components/products/PurchaseOrderExport";
+import { ImportProductButton } from "@components/products/ImportProduct";
+import GlobalMarkupDialog from "@components/products/GlobalMarkupDialog";
 import { MaterialVariables, MaterialRow } from "@renderer/types/trpc";
-// Button that opens the create material dialog (self-contained)
+import { getColumns } from "./columns";
 
 export default function MaterialsList(): React.ReactElement {
   const t = useTranslate();
   const [selectedCategory, setSelectedCategory] = React.useState<string>("");
+  
   // Bind DataGrid to the 'materials' resource and enable simple "contains name" search
-  const { dataGridProps, search, currentPage, pageSize, setFilters } =
+  const { dataGridProps, search, currentPage, pageSize, setFilters, filters } =
     useDataGrid<MaterialRow, HttpError, Partial<MaterialVariables>>({
       resource: "materials",
       onSearch: (values) => [
@@ -66,14 +53,7 @@ export default function MaterialsList(): React.ReactElement {
   // True when at least one row is selected
   const hasSelected = selectedRowKeys.length > 0;
 
-  const { options: categoryOptions } = useSelect({
-    resource: "material-category",
-    optionLabel: "name",
-    optionValue: "id",
-  });
-
-  const handleCategoryChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const value = event.target.value;
+  const handleCategoryChange = (value: string) => {
     setSelectedCategory(value);
     setFilters([
       {
@@ -84,236 +64,93 @@ export default function MaterialsList(): React.ReactElement {
     ]);
   };
 
-  const { rowCount, paginationModel, onPaginationModelChange } =
-    dataGridProps as {
-      rowCount: number;
-      paginationModel: GridPaginationModel;
-      onPaginationModelChange: (
-        model: GridPaginationModel,
-        details: GridCallbackDetails<"pagination">,
-      ) => void;
-    };
-
-  // pagination
-
   // Grid column definitions (display + actions)
-  const columns: GridColDef<MaterialRow>[] = [
-    {
-      field: "no",
-      headerName: t("products.fields.no"),
-      type: "number",
-      align: "left",
-      headerAlign: "left",
-      minWidth: 10,
-      flex: 0,
-      sortable: false,
-      renderCell: (params) => {
-        // params.api.getRowIndexRelativeToVisibleRows(params.id) gives 0-based index on current page
-        const localIndex =
-          params.api.getRowIndexRelativeToVisibleRows(params.id) ?? 0;
-
-        return (Number(currentPage) - 1) * Number(pageSize) + localIndex + 1;
-      },
-    },
-    {
-      field: "name",
-      headerName: t("products.fields.name"),
-      minWidth: 60,
-      flex: 0.2,
-      resizable: true,
-    },
-    {
-      field: "unit",
-      headerName: t("products.fields.unit"),
-      minWidth: 60,
-      flex: 0.2,
-    },
-    {
-      field: "INDIVIDUAL",
-      headerName: t("products.fields.individual"),
-      minWidth: 60,
-      flex: 0.2,
-      valueGetter: (value, row) =>
-        row.prices?.find((p: any) => p.sellerType === "INDIVIDUAL")
-          ?.pricePerUnit ?? "",
-    },
-    {
-      field: "COLLECTOR",
-      headerName: t("products.fields.collector"),
-      minWidth: 60,
-      flex: 0.2,
-      valueGetter: (value, row) =>
-        row.prices?.find((p: any) => p.sellerType === "COLLECTOR")
-          ?.pricePerUnit ?? "",
-    },
-    {
-      field: "WHOLESALER",
-      headerName: t("products.fields.whole_sale"),
-      minWidth: 60,
-      flex: 0.2,
-      valueGetter: (value, row) =>
-        row.prices?.find((p: any) => p.sellerType === "WHOLESALER")
-          ?.pricePerUnit ?? "",
-    },
-    {
-      field: "currency",
-      headerName: t("products.fields.currency"),
-      minWidth: 60,
-      flex: 0.2,
-      valueGetter: (value, row) =>
-        row.prices?.[0]?.currency ?? "MMK",
-    },
-    {
-      field: "stock",
-      headerName: t("products.fields.stock"),
-      minWidth: 60,
-      flex: 0.2,
-      valueGetter: (value, row) => row.currentStock ?? 0,
-    },
-    {
-      field: "actions",
-      headerName: "",
-      align: "right",
-      headerAlign: "right",
-      minWidth: 60,
-      flex: 0,
-      sortable: false,
-      renderCell: (params) => {
-        return (
-          <>
-            <EditProduct id={params.id} />
-            <DeleteProductButton id={params.id as string} />
-          </>
-        );
-      },
-    },
-  ];
+  const columns = React.useMemo(
+    () => getColumns(t, Number(currentPage), Number(pageSize)),
+    [t, currentPage, pageSize]
+  );
 
   return (
-    <Box className="text-[13px]">
-      <Box className="flex justify-between items-center mb-2">
-        <Box className="flex items-center gap-2">
-          {/* Compact search bar: filters by material name via Refine's onSearch */}
-          <Box className="px-2 h-8 border border-gray-200 bg-gray-100 rounded-sm flex items-center gap-2 w-72">
-            <SearchIcon className="text-gray-600 text-[16px]" />
-            <InputBase
-              placeholder={t("products.placeholders.search")}
-              name="name"
-              className="w-full text-[13px]"
-              onChange={(e) => {
-                // Trigger "contains name" search
-                search({ name: e.target.value });
-              }}
-              inputProps={{ "aria-label": "search products" }}
-            />
-            <IconButton
-              size="small"
-              onClick={() => {
-                const input =
-                  document.querySelector<HTMLInputElement>(
-                    'input[name="name"]',
-                  );
-                if (input) input.value = "";
-                // Clear search input and reset filter
-                search({ name: "" });
-              }}
-              className="text-gray-500 hover:text-gray-700"
-            >
-              <ClearIcon fontSize="small" />
-            </IconButton>
-          </Box>
+    <Box className="text-[13px] p-4 bg-white h-full">
+        <Box className="flex items-center justify-between mb-4">
+            <Box className="flex items-center gap-2">
+                <SearchBar 
+                    placeholder={t("products.placeholders.search", "Search materials...")}
+                    onSearch={(value) => search({ name: value })}
+                    width={288}
+                />
+                <CategoryFilter
+                    value={selectedCategory}
+                    onChange={handleCategoryChange}
+                    minWidth={150}
+                />
+            </Box>
 
-          <TextField
-            select
-            value={selectedCategory}
-            onChange={handleCategoryChange}
-            placeholder={t("products.placeholders.all_categories")}
-            size="small"
-            variant="outlined"
-            SelectProps={{
-              displayEmpty: true,
-              renderValue: (selected) => {
-                if (!selected) {
-                  return (
-                    <span className="text-gray-500">
-                      {t("products.placeholders.all_categories")}
-                    </span>
-                  );
-                }
-                const selectedOption = categoryOptions?.find(
-                  (opt) => opt.value === selected,
-                );
-                return selectedOption ? selectedOption.label : selected;
-              },
+            <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
+                <BulkDeleteDialog
+                    ids={selectedRowKeys.map(String)}
+                    disabled={!hasSelected}
+                    onDeleted={() => setSelectedRowKeys([])}
+                />
+                <ImportProductButton />
+                <GlobalMarkupDialog />
+                <PurchaseOrderExport 
+                    filters={filters}
+                    selectedCategory={selectedCategory}
+                />
+                <ProductCreateButton />
+            </Box>
+        </Box>
+
+        <DataGrid
+            {...dataGridProps}
+            columns={columns}
+            rowHeight={38}
+            paginationMode="server"
+            pagination
+            pageSizeOptions={[10, 25, 50]}
+            disableColumnMenu
+            disableColumnFilter
+            disableColumnSelector
+            disableColumnSorting
+            checkboxSelection
+            onRowSelectionModelChange={setSelectedRowKeys}
+            rowSelectionModel={selectedRowKeys}
+            showCellVerticalBorder
+            showColumnVerticalBorder
+            sortingMode="server"
+            filterMode="server"
+            slotProps={{
+                toolbar: {
+                    showQuickFilter: false,
+                    quickFilterProps: { debounceMs: 250 },
+                },
             }}
+            getRowId={(row) => row.id}
             sx={{
-              minWidth: 80,
-              "& .MuiOutlinedInput-root": {
-                height: "32px",
-              },
+                "& .MuiDataGrid-columnHeaders": {
+                    backgroundColor: "#f7f7f7",
+                    borderBottom: "1px solid #e0e0e0",
+                    fontSize: "13px",
+                    fontWeight: 700,
+                    color: "#666",
+                    minHeight: "40px !important",
+                    maxHeight: "40px !important",
+                },
+                "& .MuiDataGrid-columnHeader": {
+                    height: "40px !important",
+                },
+                "& .MuiDataGrid-cell": {
+                    fontSize: "13px",
+                    borderBottom: "1px solid #f0f0f0",
+                },
+                "& .MuiDataGrid-row:hover": {
+                    backgroundColor: "#fafafa",
+                },
+                border: "1px solid #e0e0e0",
+                borderRadius: "4px",
             }}
-          >
-            <MenuItem value="">
-              <span className="text-gray-500">
-                {t("products.placeholders.all_categories")}
-              </span>
-            </MenuItem>
-            {categoryOptions?.map((option) => (
-              <MenuItem key={option.value} value={option.value}>
-                {option.label}
-              </MenuItem>
-            ))}
-          </TextField>
-        </Box>
-
-        <Box
-          sx={{
-            display: "flex",
-            alignItems: "center",
-            gap: 2,
-          }}
-        >
-          <BulkDeleteDialog
-            ids={selectedRowKeys.map(String)}
-            disabled={!hasSelected}
-            onDeleted={() => setSelectedRowKeys([])}
-          />
-          {/* Opens the create material dialog */}
-          <ProductCreateButton />
-        </Box>
-      </Box>
-
-      <DataGrid
-        {...dataGridProps}
-        columns={columns}
-        rowHeight={38}
-        paginationMode="server"
-        pagination
-        pageSizeOptions={[10, 25, 50]}
-        rowCount={rowCount}
-        paginationModel={paginationModel}
-        onPaginationModelChange={onPaginationModelChange}
-        disableColumnMenu
-        disableColumnFilter
-        disableColumnSelector
-        disableColumnSorting
-        // Enable checkbox selection and control it with local state for bulk actions
-        checkboxSelection
-        onRowSelectionModelChange={(newSelectionMode) => {
-          setSelectedRowKeys(newSelectionMode);
-        }}
-        rowSelectionModel={selectedRowKeys}
-        showCellVerticalBorder
-        showColumnVerticalBorder
-        sortingMode="server"
-        filterMode="server"
-        slotProps={{
-          toolbar: {
-            showQuickFilter: false,
-            quickFilterProps: { debounceMs: 250 },
-          },
-        }}
-      />
+        />
     </Box>
   );
 }

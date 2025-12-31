@@ -1,7 +1,13 @@
-import { DataSource } from 'typeorm'
+import { Sequelize } from 'sequelize'
 import seedData from '../../../resources/seed.json'
-import { Material, Material_Category, DailyPrice } from '../entities/material'
-// Updated types to match the new JSON structure
+import { Material, Material_Category, CustomerType, MaterialPricing } from '../entities/material'
+
+type CustomerTypeSeed = {
+  name: string
+  description?: string
+  defaultMarkup: number
+}
+
 type MaterialCategorySeed = { 
   name: string; 
   description?: string | null; 
@@ -20,59 +26,93 @@ type MaterialSeed = {
   } 
 }
 
-export async function seedFromJson(ds: DataSource): Promise<void> {
-  const { materialCategories = [], materials = [] } = seedData as {
+export async function seedFromJson(_sequelize: Sequelize): Promise<void> {
+  const { customerTypes = [], materialCategories = [], materials = [] } = seedData as {
+    customerTypes?: CustomerTypeSeed[]
     materialCategories?: MaterialCategorySeed[]
     materials?: MaterialSeed[]
   }
 
-  const catRepo = ds.getRepository(Material_Category)
-  const matRepo = ds.getRepository(Material)
-  const priceRepo = ds.getRepository(DailyPrice)
+  // 1. Seed Customer Types
+  const customerTypeMap = new Map<string, any>()
+  for (const ct of customerTypes) {
+    let type = await CustomerType.findOne({ where: { name: ct.name } })
+    if (!type) {
+      type = await CustomerType.create({
+        name: ct.name,
+        description: ct.description,
+        defaultMarkup: ct.defaultMarkup
+      })
+    }
+    customerTypeMap.set(ct.name, type)
+  }
 
-  // 1. Seed Categories
+  // 2. Seed Categories
   for (const c of materialCategories) {
-    const existing = await catRepo.findOne({ where: { name: c.name } })
+    const existing = await Material_Category.findOne({ where: { name: c.name } })
     if (!existing) {
-      const entity = catRepo.create({ 
+      await Material_Category.create({ 
         name: c.name, 
         skuPrefix: c.skuPrefix,
         description: c.description ?? null 
       })
-      await catRepo.save(entity)
     }
   }
 
-  // 2. Seed Materials and their Daily Prices
+  // 3. Seed Materials and Pricing
   for (const m of materials) {
-    const category = await catRepo.findOne({ where: { name: m.category } })
+    const category = await Material_Category.findOne({ where: { name: m.category } })
     if (!category) continue
 
     // Check if material exists by SKU
-    let material = await matRepo.findOne({ where: { sku: m.sku } })
+    let material = await Material.findOne({ where: { sku: m.sku } })
 
     if (!material) {
       // Create the Material first
-      const newMaterial = matRepo.create({
+      // Use INDIVIDUAL price as basePrice
+      const basePrice = m.prices?.INDIVIDUAL ?? 0;
+      
+      material = await Material.create({
         name: m.name,
         unit: m.unit,
         sku: m.sku,
-        category: category,
-        currentStock: 0 // Initial stock is always 0
+        categoryId: category.id,
+        currentStock: 0, // Initial stock is always 0
+        basePrice: basePrice
       })
-      material = await matRepo.save(newMaterial)
 
-      // 3. Create the 3 Price Matrix entries for this material
-      const priceEntries = Object.entries(m.prices).map(([type, amount]) => {
-        return priceRepo.create({
-          materialId: material!.id,
-          sellerType: type, // 'INDIVIDUAL', 'COLLECTOR', or 'WHOLESALER'
-          pricePerUnit: amount,
-          currency: 'MMK'
+      // Create Pricing entries for other types
+      // We assume INDIVIDUAL is the base price (0% markup relative to base)
+      // So we only create entries for others if they differ or just create for all to be explicit
+      
+      // Calculate markups for COLLECTOR and WHOLESALER
+      // Markup = ((Price - BasePrice) / BasePrice) * 100
+      
+      const pricingEntries: any[] = []
+      
+      if (customerTypeMap.has('COLLECTOR') && m.prices.COLLECTOR) {
+        const price = m.prices.COLLECTOR
+        const markup = basePrice > 0 ? ((price - basePrice) / basePrice) * 100 : 0
+        pricingEntries.push({
+          materialId: material.id,
+          customerTypeId: customerTypeMap.get('COLLECTOR')!.id,
+          markupPercentage: Number(markup.toFixed(2))
         })
-      })
+      }
 
-      await priceRepo.save(priceEntries)
+      if (customerTypeMap.has('WHOLESALER') && m.prices.WHOLESALER) {
+        const price = m.prices.WHOLESALER
+        const markup = basePrice > 0 ? ((price - basePrice) / basePrice) * 100 : 0
+        pricingEntries.push({
+          materialId: material.id,
+          customerTypeId: customerTypeMap.get('WHOLESALER')!.id,
+          markupPercentage: Number(markup.toFixed(2))
+        })
+      }
+
+      for (const entry of pricingEntries) {
+        await MaterialPricing.create(entry as any) // Cast to any or CreationAttributes if needed
+      }
     }
   }
 }

@@ -26,6 +26,9 @@
       ],
       "@components/*": [
         "src/renderer/components/*"
+      ],
+      "@shared/*": [
+        "src/shared/*"
       ]
     }
   }

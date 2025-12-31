@@ -38,6 +38,7 @@ export type TranslationKeys = {
       collector: string
       whole_sale: string
       stock: string
+      currentStock: string
     }
     actions: {
       create: string

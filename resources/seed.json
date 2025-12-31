@@ -1,4 +1,9 @@
 {
+  "customerTypes": [
+    { "name": "INDIVIDUAL", "description": "Individual Customer", "defaultMarkup": 0 },
+    { "name": "COLLECTOR", "description": "Collector", "defaultMarkup": 5 },
+    { "name": "WHOLESALER", "description": "Wholesaler", "defaultMarkup": 10 }
+  ],
   "materialCategories": [
     { "name": "သတ္တု", "skuPrefix": "MET", "description": "သံ၊ ခဲ နှင့် ယေဘူယျ သတ္တုပစ္စည်းများ" },
     { "name": "ကြေးနီ", "skuPrefix": "CUP", "description": "ကြေးနီအမျိုးအစားစုံနှင့် ခေါင်းပြားများ" },

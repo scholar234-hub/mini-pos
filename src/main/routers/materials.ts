@@ -1,8 +1,9 @@
 import { z } from "zod";
-import { getDataSource } from "../datasource-manager";
-import { Material } from "../entities/material";
+import { getSequelize } from "../db/data-source";
+import { Material, MaterialPricing, Material_Category, CustomerType } from "../entities/material";
 import { normalizeSearch } from "../../renderer/src/lib/zawGyiUniConveter";
 import { publicProcedure, router } from "../trpc_conf";
+import { Op, OrderItem } from "sequelize";
 
 export const materialsRouter = router({
   list: publicProcedure
@@ -28,47 +29,69 @@ export const materialsRouter = router({
       const { offset = 0, limit = 10 } = input.pagination || {};
       const searchValue = normalizeSearch(input.search || "");
 
-      const ds = getDataSource();
-      const repo = ds.getRepository(Material);
-
-      let finalMaterials = repo
-        .createQueryBuilder("material")
-        .leftJoinAndSelect("material.category", "category")
-        .leftJoinAndSelect("material.prices", "prices");
+      const whereClause: any = {};
 
       if (searchValue) {
-        finalMaterials = finalMaterials.andWhere("material.name LIKE :search", {
-          search: `%${searchValue}%`,
-        });
+        whereClause.name = { [Op.like]: `%${searchValue}%` };
       }
 
       if (input.categoryId) {
-        finalMaterials = finalMaterials.andWhere("category.id = :categoryId", {
-          categoryId: input.categoryId,
-        });
+        whereClause.categoryId = input.categoryId;
       }
 
+      let order: OrderItem[] = [['createdAt', 'DESC']]; // Default order
+
       if (input.sortBy) {
-        const { field, order } = input.sortBy;
+        const { field, order: sortOrder } = input.sortBy;
         if (field === "categoryId") {
-          finalMaterials = finalMaterials.orderBy(
-            "category.name",
-            order.toUpperCase() as "ASC" | "DESC",
-          );
+           // Sorting by associated model column
+           order = [[{ model: Material_Category, as: 'category' }, 'name', sortOrder.toUpperCase()]];
         } else {
-          finalMaterials = finalMaterials.orderBy(
-            `material.${field}`,
-            order.toUpperCase() as "ASC" | "DESC",
-          );
+           order = [[field, sortOrder.toUpperCase()]];
         }
       }
 
-      const [materials, total] = await finalMaterials
-        .skip(offset)
-        .take(limit)
-        .getManyAndCount();
+      const { rows: materials, count: total } = await Material.findAndCountAll({
+        where: whereClause,
+        include: [
+          { model: Material_Category, as: 'category' },
+          { 
+            model: MaterialPricing, 
+            as: 'pricing',
+            include: [{ model: CustomerType, as: 'customerType' }]
+          }
+        ],
+        offset,
+        limit,
+        order,
+        distinct: true // Important for correct count with include
+      });
 
-      return { materials, total };
+      return { 
+        materials: materials.map(m => {
+          const material = m.toJSON();
+          const prices: Record<string, number> = {};
+          const basePrice = material.basePrice || 0;
+
+          // Default INDIVIDUAL to basePrice
+          prices['INDIVIDUAL'] = basePrice;
+
+          if (material.pricing && Array.isArray(material.pricing)) {
+            material.pricing.forEach((p: any) => {
+              if (p.customerType && p.customerType.name) {
+                const markup = p.markupPercentage || 0;
+                prices[p.customerType.name] = basePrice * (1 + markup / 100);
+              }
+            });
+          }
+
+          return {
+            ...material,
+            calculatedPrices: prices
+          };
+        }), 
+        total 
+      };
     }),
   findOne: publicProcedure
     .input(
@@ -77,16 +100,18 @@ export const materialsRouter = router({
       }),
     )
     .query(async ({ input }) => {
-      const ds = getDataSource();
-      const repo = ds.getRepository(Material);
-      const material = repo
-        .createQueryBuilder("material")
-        .leftJoinAndSelect("material.category", "category")
-        .leftJoinAndSelect("material.prices", "prices")
-        .where("material.id =:id", { id: input.id })
-        .getOne();
+      const material = await Material.findByPk(input.id, {
+        include: [
+          { model: Material_Category, as: 'category' },
+          { 
+            model: MaterialPricing, 
+            as: 'pricing',
+            include: [{ model: CustomerType, as: 'customerType' }]
+          }
+        ]
+      });
 
-      return material;
+      return material ? material.toJSON() : null;
     }),
   create: publicProcedure
     .input(
@@ -97,48 +122,65 @@ export const materialsRouter = router({
         sku: z.string().optional(),
         categoryId: z.string(),
         currentStock: z.number().default(0),
-        prices: z
-          .array(
-            z.object({
-              sellerType: z.enum(["INDIVIDUAL", "COLLECTOR", "WHOLESALER"]),
-              pricePerUnit: z.number(),
-              currency: z.string().default("MMK"),
-            }),
-          )
-          .optional(),
+        basePrice: z.number().default(0),
       }),
     )
     .mutation(async ({ input }) => {
-      const ds = getDataSource();
-
-      const queryRunner = ds.createQueryRunner();
-      await queryRunner.connect();
-
-      await queryRunner.startTransaction();
+      const sequelize = getSequelize();
+      const t = await sequelize.transaction();
 
       try {
-        const material = queryRunner.manager.create(Material, {
+        const material = await Material.create({
+          id: input.id, // Optional, generated if missing
           name: input.name,
           unit: input.unit,
           sku: input.sku,
-          category: { id: input.categoryId },
+          categoryId: input.categoryId,
           currentStock: input.currentStock,
-          prices: input.prices?.map((p) => ({
-            ...p,
-            currency: p.currency ?? "MMK",
-          })),
-        });
+          basePrice: input.basePrice, 
+        }, { transaction: t });
 
-        const savedMaterial = await queryRunner.manager.save(material);
-        await queryRunner.commitTransaction();
-        return savedMaterial;
+        await t.commit();
+        return material.toJSON();
       } catch (err) {
-        // 5. Rollback on any failure
-        await queryRunner.rollbackTransaction();
-        throw err; // Re-throw to let tRPC handle the error response
-      } finally {
-        // 6. ALWAYS release the runner to return the connection to the pool
-        await queryRunner.release();
+        await t.rollback();
+        throw err;
+      }
+    }),
+  createMany: publicProcedure
+    .input(
+      z.array(
+        z.object({
+          id: z.uuidv7().optional(),
+          name: z.string().min(1),
+          unit: z.string().min(1),
+          sku: z.string().optional(),
+          categoryId: z.string(),
+          currentStock: z.number().default(0),
+          basePrice: z.number().default(0),
+        }),
+      ),
+    )
+    .mutation(async ({ input }) => {
+      const sequelize = getSequelize();
+      const t = await sequelize.transaction();
+
+      try {
+        const materials = await Material.bulkCreate(input.map(item => ({
+            id: item.id,
+            name: item.name,
+            unit: item.unit,
+            sku: item.sku,
+            categoryId: item.categoryId,
+            currentStock: item.currentStock,
+            basePrice: item.basePrice,
+        })), { transaction: t });
+
+        await t.commit();
+        return materials.map(m => m.toJSON());
+      } catch (err) {
+        await t.rollback();
+        throw err;
       }
     }),
   update: publicProcedure
@@ -150,88 +192,62 @@ export const materialsRouter = router({
         sku: z.string().optional(),
         categoryId: z.uuidv7().optional(),
         currentStock: z.number().optional(),
-        prices: z
-          .array(
-            z.object({
-              sellerType: z.enum(["INDIVIDUAL", "COLLECTOR", "WHOLESALER"]),
-              pricePerUnit: z.number(),
-              currency: z.string().default("MMK"),
-            }),
-          )
-          .optional(),
+        basePrice: z.number().optional(),
+        pricing: z.array(z.object({
+          customerTypeId: z.string(),
+          markupPercentage: z.number()
+        })).optional(),
       }),
     )
     .mutation(async ({ input }) => {
-      const ds = getDataSource();
-      const queryRunner = ds.createQueryRunner();
-      await queryRunner.connect();
-      await queryRunner.startTransaction();
+      const sequelize = getSequelize();
+      const t = await sequelize.transaction();
 
       try {
-        const { id, categoryId, prices, ...updateData } = input;
+        const { id, pricing, ...updateData } = input;
 
-        const materialToUpdate = await queryRunner.manager.findOne(Material, {
-          where: { id },
-          relations: { prices: true },
-        });
+        const materialToUpdate = await Material.findByPk(id, { transaction: t });
 
         if (!materialToUpdate) {
           throw new Error(`Material with id ${id} not found`);
         }
 
-        if (categoryId) {
-          materialToUpdate.category = { id: categoryId } as any;
+        await materialToUpdate.update(updateData, { transaction: t });
+
+        if (pricing) {
+          // Delete existing pricing
+          await MaterialPricing.destroy({
+            where: { materialId: id },
+            transaction: t
+          });
+
+          // Create new pricing
+          const newPricingEntries = pricing.map(p => ({
+            materialId: id,
+            customerTypeId: p.customerTypeId,
+            markupPercentage: p.markupPercentage
+          }));
+          
+          await MaterialPricing.bulkCreate(newPricingEntries, { transaction: t });
         }
 
-        Object.assign(materialToUpdate, updateData);
-
-        if (prices) {
-          // Map existing prices by sellerType for easy update
-          const existingPricesMap = new Map(
-            materialToUpdate.prices.map((p) => [p.sellerType, p]),
-          );
-
-          // Iterate over input prices, update existing or create new
-          for (const p of prices) {
-            const existing = existingPricesMap.get(p.sellerType);
-            if (existing) {
-              existing.pricePerUnit = p.pricePerUnit;
-              existing.currency = p.currency;
-            } else {
-              const newPrice = queryRunner.manager.create("DailyPrice", {
-                sellerType: p.sellerType,
-                pricePerUnit: p.pricePerUnit,
-                currency: p.currency,
-              });
-              materialToUpdate.prices.push(newPrice as any);
-            }
-          }
-        }
-
-        const savedMaterial = await queryRunner.manager.save(materialToUpdate);
-        await queryRunner.commitTransaction();
-        return savedMaterial;
+        await t.commit();
+        return materialToUpdate.toJSON();
       } catch (err) {
-        await queryRunner.rollbackTransaction();
+        await t.rollback();
         throw err;
-      } finally {
-        await queryRunner.release();
       }
     }),
   delete: publicProcedure
     .input(z.object({ id: z.string() }))
     .mutation(async ({ input }) => {
-      const ds = getDataSource();
-      const repo = ds.getRepository(Material);
-      await repo.delete(input.id);
+      await Material.destroy({ where: { id: input.id } });
       return { id: input.id };
     }),
   deleteMany: publicProcedure
     .input(z.object({ ids: z.array(z.string()) }))
     .mutation(async ({ input }) => {
-      const ds = getDataSource();
-      const repo = ds.getRepository(Material);
-      await repo.delete(input.ids);
+      await Material.destroy({ where: { id: input.ids } });
       return { ids: input.ids };
     }),
 });

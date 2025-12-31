@@ -103,35 +103,22 @@ export default function ProductCreateButton(): React.ReactElement {
               {...register('sku')}
             />
 
-            {/* Prices for each seller type */}
-            <input type="hidden" value="INDIVIDUAL" {...register('prices.0.sellerType')} />
             <TextField
-              label={t('products.fields.individual')}
+              label={t('products.fields.basePrice')}
               type="number"
               size="small"
               fullWidth
               variant="outlined"
-              {...register('prices.0.pricePerUnit', { valueAsNumber: true })}
+              {...register('basePrice', { valueAsNumber: true })}
             />
 
-            <input type="hidden" value="COLLECTOR" {...register('prices.1.sellerType')} />
             <TextField
-              label={t('products.fields.collector')}
+              label={t('products.fields.currentStock')}
               type="number"
               size="small"
               fullWidth
               variant="outlined"
-              {...register('prices.1.pricePerUnit', { valueAsNumber: true })}
-            />
-
-            <input type="hidden" value="WHOLESALER" {...register('prices.2.sellerType')} />
-            <TextField
-              label={t('products.fields.whole_sale')}
-              type="number"
-              size="small"
-              fullWidth
-              variant="outlined"
-              {...register('prices.2.pricePerUnit', { valueAsNumber: true })}
+              {...register('currentStock', { valueAsNumber: true })}
             />
 
             <MaterialCategorySelect

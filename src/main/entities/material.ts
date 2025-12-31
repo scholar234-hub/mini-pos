@@ -1,93 +1,170 @@
-import {
-  BeforeInsert,
-  Column,
-  Entity,
-  ManyToOne,
-  PrimaryColumn,
-  JoinColumn,
-  OneToMany,
-} from "typeorm";
-import { uuidv7 } from "uuidv7";
+  import { DataTypes, Sequelize } from "sequelize";
+  import { uuidv7 } from "uuidv7";
 
-@Entity()
-export class Material {
-  @PrimaryColumn({ type: "text" })
-  id!: string;
+  // 1. Material_Category
+  export let Material_Category: any;
 
-  @Column({ type: "text" })
-  name!: string;
+  // 2. CustomerType
+  export let CustomerType: any;
 
-  @Column({ type: "text", nullable: true })
-  sku?: string;
+  // 3. Material
+  export let Material: any;
 
-  @Column({ type: "text" })
-  unit!: string;
+  // 4. MaterialPricing
+  export let MaterialPricing: any;
 
-  @Column({type : 'real' , default : 0})
-  currentStock!:number; 
+  export const initModels = (sequelize: Sequelize) => {
+    Material_Category = sequelize.define(
+      "Material_Category",
+      {
+        id: {
+          type: DataTypes.TEXT,
+          primaryKey: true,
+        },
+        name: {
+          type: DataTypes.TEXT,
+          allowNull: false,
+        },
+        skuPrefix: {
+          type: DataTypes.TEXT,
+          allowNull: true,
+        },
+        description: {
+          type: DataTypes.TEXT,
+          allowNull: true,
+        },
+      },
+      {
+        tableName: "material_categories",
+        hooks: {
+          beforeCreate: (instance: any) => {
+            if (!instance.id) instance.id = uuidv7();
+          },
+        },
+      },
+    );
 
-  @ManyToOne(() => Material_Category, (category) => category.materials, { nullable: false})
-  @JoinColumn({ name: "categoryId" })
-  category!: Material_Category;
+    CustomerType = sequelize.define(
+      "CustomerType",
+      {
+        id: {
+          type: DataTypes.TEXT,
+          primaryKey: true,
+        },
+        name: {
+          type: DataTypes.TEXT,
+          allowNull: false,
+        },
+        description: {
+          type: DataTypes.TEXT,
+          allowNull: true,
+        },
+        defaultMarkup: {
+          type: DataTypes.FLOAT,
+          defaultValue: 0,
+        },
+      },
+      {
+        tableName: "customer_types",
+        hooks: {
+          beforeCreate: (instance: any) => {
+            if (!instance.id) instance.id = uuidv7();
+          },
+        },
+      },
+    );
 
-  @OneToMany(()=> DailyPrice , (price) => price.material, { cascade: true } )
-  prices! : DailyPrice[];
+    Material = sequelize.define(
+      "Material",
+      {
+        id: {
+          type: DataTypes.TEXT,
+          primaryKey: true,
+        },
+        name: {
+          type: DataTypes.TEXT,
+          allowNull: false,
+        },
+        sku: {
+          type: DataTypes.TEXT,
+          allowNull: true,
+        },
+        unit: {
+          type: DataTypes.TEXT,
+          allowNull: false,
+        },
+        currentStock: {
+          type: DataTypes.INTEGER,
+          defaultValue: 0,
+        },
+        basePrice: {
+          type: DataTypes.FLOAT,
+          defaultValue: 0,
+        },
+        categoryId: {
+          type: DataTypes.TEXT,
+          allowNull: false,
+        },
+      },
+      {
+        tableName: "materials",
+        hooks: {
+          beforeCreate: (instance: any) => {
+            if (!instance.id) instance.id = uuidv7();
+          },
+        },
+      },
+    );
 
-  @BeforeInsert()
-  setId(): void {
-    if (!this.id) this.id = uuidv7();
-  }
-}
+    MaterialPricing = sequelize.define(
+      "MaterialPricing",
+      {
+        id: {
+          type: DataTypes.TEXT,
+          primaryKey: true,
+        },
+        materialId: {
+          type: DataTypes.TEXT,
+          allowNull: false,
+        },
+        customerTypeId: {
+          type: DataTypes.TEXT,
+          allowNull: false,
+        },
+        markupPercentage: {
+          type: DataTypes.FLOAT,
+          defaultValue: 0,
+        },
+      },
+      {
+        tableName: "material_pricing",
+        hooks: {
+          beforeCreate: (instance: any) => {
+            if (!instance.id) instance.id = uuidv7();
+          },
+        },
+      },
+    );
 
-@Entity()
-export class Material_Category {
-  @PrimaryColumn("text")
-  id!: string;
+    // Associations
+    Material_Category.hasMany(Material, {
+      foreignKey: "categoryId",
+      as: "materials",
+    });
+    Material.belongsTo(Material_Category, {
+      foreignKey: "categoryId",
+      as: "category",
+    });
 
-  @Column("text")
-  name!: string;
+    Material.hasMany(MaterialPricing, {
+      foreignKey: "materialId",
+      as: "pricing",
+    });
+    MaterialPricing.belongsTo(Material, { foreignKey: "materialId" });
 
-  @Column( {type : 'text' , nullable : true})
-  skuPrefix! :string;
-
-  @Column({ type: "text", nullable: true })
-  description?: string | null;
-
-  @OneToMany(() => Material, (material) => material.category)
-  materials!: Material[];
-
-  @BeforeInsert()
-  setId(): void {
-    if (!this.id) this.id = uuidv7();
-  }
-}
-
-@Entity()
-export class DailyPrice {
-  @PrimaryColumn('text')
-  id!:string;
-
-  @Column('text')
-  materialId!: string;
-
-  @Column('text')
-  sellerType! : string;
-  
-  @Column({ type: "text", default: "MMK" })
-  currency!: string;
-
-  @Column({type : 'integer'})
-  pricePerUnit!  : number;
-
-  @Column({type : 'datetime', default : ()=> 'CURRENT_TIMESTAMP'})
-  updatedAt!: Date;
-
-  @ManyToOne(()=> Material , (material)=> material.prices, { onDelete: 'CASCADE' })
-  @JoinColumn({name :  'materialId'})
-  material!: Material;
-
-  @BeforeInsert()
-  setId(){
-    if (!this.id) this.id = uuidv7()
-  }
-}
+    CustomerType.hasMany(MaterialPricing, { foreignKey: "customerTypeId" });
+    MaterialPricing.belongsTo(CustomerType, {
+      foreignKey: "customerTypeId",
+      as: "customerType",
+    });
+  };

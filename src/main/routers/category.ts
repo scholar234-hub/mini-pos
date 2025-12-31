@@ -1,15 +1,11 @@
 import { z } from "zod";
-import { getDataSource } from "../datasource-manager";
 import { publicProcedure, router } from "../trpc_conf";
 import { Material_Category } from "../entities/material";
 
 export const categoryRouter = router({
     list: publicProcedure.query(async () => {
-      const ds = getDataSource();
-      const repo = ds.getRepository(Material_Category);
-      const [categories, total] = await repo.findAndCount();
-
-      return { categories, total };
+      const { rows: categories, count: total } = await Material_Category.findAndCountAll();
+      return { categories: categories.map(c => c.toJSON()), total };
     }),
     create: publicProcedure
       .input(
@@ -19,11 +15,28 @@ export const categoryRouter = router({
         }),
       )
       .mutation(async ({ input }) => {
-        const ds = getDataSource();
-        const repo = ds.getRepository(Material_Category);
-        const newCategory = repo.create({ ...input });
-        const savedCategory = await repo.save(newCategory);
+        const savedCategory = await Material_Category.create({ ...input });
+        return savedCategory.toJSON();
+      }),
+    
+    update: publicProcedure
+      .input(
+        z.object({
+          id: z.string(),
+          name: z.string().max(200),
+          description: z.string().max(300).optional(),
+        }),
+      )
+      .mutation(async ({ input }) => {
+        const { id, ...data } = input;
+        await Material_Category.update(data, { where: { id } });
+        return { success: true };
+      }),
 
-        return savedCategory;
+    delete: publicProcedure
+      .input(z.object({ id: z.string() }))
+      .mutation(async ({ input }) => {
+        await Material_Category.destroy({ where: { id: input.id } });
+        return { success: true };
       }),
   });

@@ -3,13 +3,12 @@ import { app, shell, BrowserWindow } from 'electron'
 import { join } from 'path'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
 import icon from '../../resources/icon.png?asset'
-import { createDataSource } from './db/data-source'
+import { createSequelize, sequelize, getSequelize } from './db/data-source'
 import { seedFromJson } from './db/seeder'
 import { createIPCHandler } from 'trpc-electron/main'
 import { appRouter } from './router'
-import { setDataSource, AppDataSource } from './datasource-manager'
 
-export { getDataSource } from './datasource-manager'
+export { getSequelize } from './db/data-source'
 
 function createWindow(): void {
   const mainWindow = new BrowserWindow({
@@ -56,27 +55,18 @@ app.whenReady().then(async () => {
 
   // Initialize DB FIRST
   try {
-      console.log('Initializing DataSource...')
-      const ds = createDataSource(join(app.getPath('userData'), 'pos.sqlite'))
-      await ds.initialize()
-      setDataSource(ds)
+      console.log('Initializing Sequelize...')
+      const seq = createSequelize(join(app.getPath('userData'), 'pos.sqlite'))
+      await seq.authenticate()
       
-      // Cleanup removed tables
-      const queryRunner = ds.createQueryRunner();
-      await queryRunner.query('DROP TABLE IF EXISTS purchase_order_item');
-      await queryRunner.query('DROP TABLE IF EXISTS purchase_order');
-      await queryRunner.release();
-
       console.log('Synchronizing database...')
-      await ds.synchronize()
+      // Replicating dropSchema: true behavior with force: true
+      await seq.query('PRAGMA foreign_keys = OFF')
+      await seq.sync({ force: true }) 
+      await seq.query('PRAGMA foreign_keys = ON')
       
       console.log('Seeding database...')
-      await seedFromJson(ds)
-
-      if (!is.dev) {
-        console.log('Running migrations...')
-        await ds.runMigrations()
-      }
+      await seedFromJson(seq)
 
       console.log('DB initialized successfully')
   } catch (err) {
@@ -93,8 +83,8 @@ app.whenReady().then(async () => {
 })
 
 app.on('window-all-closed', async () => {
-  if (AppDataSource && AppDataSource.isInitialized) {
-    await AppDataSource.destroy()
+  if (sequelize) {
+    await sequelize.close()
   }
   if (process.platform !== 'darwin') {
     app.quit()

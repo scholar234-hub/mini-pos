@@ -6,9 +6,10 @@ type BulkDeleteDialogProps = {
   ids: string[]
   disabled?: boolean
   onDeleted?: () => void
+  resource?: string
 }
 
-const BulkDeleteDialog: React.FC<BulkDeleteDialogProps> = ({ ids, disabled, onDeleted }) => {
+const BulkDeleteDialog: React.FC<BulkDeleteDialogProps> = ({ ids, disabled, onDeleted, resource = 'materials' }) => {
   const t = useTranslate()
   const [open, setOpen] = React.useState(false)
   const { mutate } = useDeleteMany()
@@ -16,7 +17,7 @@ const BulkDeleteDialog: React.FC<BulkDeleteDialogProps> = ({ ids, disabled, onDe
   const handleConfirm = (): void => {
     mutate(
       {
-        resource: 'materials',
+        resource,
         ids,
         successNotification: () => ({
           message: t('products.dialogs.delete.success'),

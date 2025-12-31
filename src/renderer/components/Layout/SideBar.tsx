@@ -22,7 +22,6 @@ const Sidebar = (): React.ReactElement => {
   const navItems = [
     { text: t('sidebar.dashboard'), icon: DashboardIcon, active: true, path: '/dashboard' },
     { text: t('sidebar.products'), icon: InventoryIcon, path: '/products' },
-    { text: t('sidebar.purchase_orders'), icon: ChecklistIcon, path: '/purchase-orders' },
     { text: t('sidebar.shipments'), icon: LocalShippingIcon, path: '/shipments' },
     { text: t('sidebar.reports'), icon: BarChartIcon, path: '/reports' },
     { text: t('sidebar.settings'), icon: SettingsIcon, path: '/settings' }

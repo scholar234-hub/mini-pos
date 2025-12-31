@@ -1,4 +1,11 @@
 {
+  "common": {
+    "startDate": "Start Date",
+    "endDate": "End Date",
+    "cancel": "Cancel",
+    "export": "Export",
+    "date": "Date"
+  },
   "header": {
     "title": "Dashboard",
     "subtitle": "Store Overview"
@@ -28,6 +35,7 @@
     "fields": {
       "no": "No",
       "name": "Name",
+      "basePrice": "Base Price",
       "price": "Price",
       "unit": "Unit",
       "sku": "SKU",
@@ -37,7 +45,8 @@
       "individual": "Individual",
       "collector": "Collector",
       "whole_sale": "Whole Sale",
-      "stock": "Stock"
+      "stock": "Stock",
+      "currentStock": "Current Stock"
     },
     "actions": {
       "create": "Create",
@@ -45,7 +54,11 @@
       "delete": "Delete",
       "cancel": "Cancel",
       "save": "Save",
-      "bulk_delete": "Delete"
+      "bulk_delete": "Delete",
+      "import": "Import",
+      "markup": "Pricing Settings",
+      "export": "Export CSV",
+      "importing": "Importing..."
     },
     "placeholders": {
       "search": "Search products by name, SKU...",
@@ -78,7 +91,31 @@
         "bulk_title": "Delete {{count}} selected materials?",
         "success": "Successfully deleted materials",
         "success_desc": "Materials deleted successfully"
+      },
+      "markup": {
+        "title": "Global Pricing Settings",
+        "subtitle": "Set default markup percentage for each customer type. This will update ALL existing products.",
+        "success": "Markups updated successfully",
+        "success_desc": "All product prices have been updated",
+        "error": "Failed to update markups",
+        "error_desc": "An error occurred while updating prices"
+      },
+      "export": {
+        "title": "Export Options",
+        "mode_label": "Export Mode",
+        "snapshot": "Snapshot (Single Date)",
+        "snapshot_desc": "Export current view for selected date",
+        "snapshot_helper": "Uses date selected in main view",
+        "range": "Price History (Date Range)",
+        "range_desc": "Export all price changes within a period",
+        "range_label": "Export Price History (Range)"
       }
+    },
+    "notifications": {
+      "importSuccess": "Import Successful",
+      "importSuccessDesc": "Successfully imported {{count}} materials",
+      "importError": "Import Failed",
+      "importErrorDesc": "Failed to import materials"
     }
   }
 }

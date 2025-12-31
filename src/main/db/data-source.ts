@@ -1,13 +1,28 @@
-import { DataSource } from 'typeorm'
-import { DailyPrice, Material, Material_Category } from '../entities/material'
+import { Sequelize } from 'sequelize'
+import { initModels } from '../entities/material'
 
-export const createDataSource = (databasePath: string): DataSource =>
-  new DataSource({
-    type: 'better-sqlite3',
-    database: databasePath,
-    synchronize: true,
+export let sequelize: Sequelize;
+
+export const createSequelize = (databasePath: string): Sequelize => {
+  const instance = new Sequelize({
+    dialect: 'sqlite',
+    storage: databasePath,
     logging: false,
-    entities: [Material, Material_Category , DailyPrice],
-    migrations: [],
-    subscribers: []
-  })
+  });
+
+  initModels(instance);
+  sequelize = instance;
+
+  return instance;
+}
+
+export const setSequelize = (instance: Sequelize) => {
+  sequelize = instance;
+}
+
+export const getSequelize = (): Sequelize => {
+  if (!sequelize) {
+    throw new Error('Sequelize not initialized');
+  }
+  return sequelize;
+}
