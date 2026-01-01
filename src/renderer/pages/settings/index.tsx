@@ -1,8 +1,6 @@
 import React, { useState } from 'react';
 import { Box, Typography, Tabs, Tab } from '@mui/material';
 import { useTranslate } from '@refinedev/core';
-import { CategoryList } from '@components/settings/CategoryList';
-import { CustomerTypeList } from '@components/settings/CustomerTypeList';
 
 interface TabPanelProps {
   children?: React.ReactNode;
@@ -41,18 +39,9 @@ export default function SettingsPage(): React.ReactElement {
   return (
     <Box className="p-4">
       <Typography variant="h5" sx={{ mb: 3 }}>{t('settings.title', 'Settings')}</Typography>
-      <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
-        <Tabs value={value} onChange={handleChange} aria-label="settings tabs">
-          <Tab label={t('settings.categories.title', 'Categories')} />
-          <Tab label={t('settings.customerTypes.title', 'Customer Types')} />
-        </Tabs>
-      </Box>
-      <CustomTabPanel value={value} index={0}>
-        <CategoryList />
-      </CustomTabPanel>
-      <CustomTabPanel value={value} index={1}>
-        <CustomerTypeList />
-      </CustomTabPanel>
+      <Typography variant="body2" color="text.secondary">
+        Settings have been removed.
+      </Typography>
     </Box>
   );
 }

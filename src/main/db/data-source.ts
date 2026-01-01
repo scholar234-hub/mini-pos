@@ -1,5 +1,6 @@
 import { Sequelize } from 'sequelize'
 import { initModels } from '../entities/material'
+import { initOrderModels } from '../entities/order'
 
 export let sequelize: Sequelize;
 
@@ -11,6 +12,7 @@ export const createSequelize = (databasePath: string): Sequelize => {
   });
 
   initModels(instance);
+  initOrderModels(instance);
   sequelize = instance;
 
   return instance;

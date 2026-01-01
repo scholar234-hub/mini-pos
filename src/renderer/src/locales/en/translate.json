@@ -17,6 +17,7 @@
     "shipments": "Shipments",
     "reports": "Reports",
     "settings": "Settings",
+    "pos_terminal": "POS Terminal",
     "logout": "Logout"
   },
   "status": {
@@ -117,5 +118,23 @@
       "importError": "Import Failed",
       "importErrorDesc": "Failed to import materials"
     }
+  },
+  "pos": {
+    "search": "Search products...",
+    "customerType": "Customer Type",
+    "individual": "Individual",
+    "allCategories": "All",
+    "noProducts": "No products found",
+    "cart": "Cart",
+    "clearCart": "Clear Cart",
+    "emptyCart": "Cart is empty",
+    "emptyCartHint": "Click on products to add them to your cart",
+    "subtotal": "Subtotal",
+    "tax": "Tax",
+    "total": "Total",
+    "cash": "Cash",
+    "card": "Card",
+    "qr": "QR",
+    "checkout": "Proceed to Checkout"
   }
 }

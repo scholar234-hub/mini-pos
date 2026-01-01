@@ -20,8 +20,8 @@ import DashboardPage from '../pages/dashboard'
 import ProductsPage from '../pages/products'
 import ShipmentsPage from '../pages/shipments'
 import ReportsPage from '../pages/reports'
-import SettingsPage from '../pages/settings'
 import { electronDataProvider } from './lib/dataProvider'
+import POSterminalPage from '../pages/pos-terminal'
 export default function App(): React.ReactElement {
   // Access i18next instance; Refine expects translate/changeLocale/getLocale
   const { i18n } = useI18Next()
@@ -33,46 +33,46 @@ export default function App(): React.ReactElement {
   return (
     <HashRouter>
       <LocalizationProvider dateAdapter={AdapterDayjs}>
-      <RefineSnackbarProvider>
-        <Refine
+        <RefineSnackbarProvider>
+          <Refine
 
-          notificationProvider={useNotificationProvider}
-          // Data fetching configuration
-          dataProvider={electronDataProvider}
-          // Router integration
-          routerProvider={routerProvider}
-          // Global i18n provider (translate/changeLocale/getLocale)
-          i18nProvider={i18nProvider}
-          options={{ disableTelemetry: true ,  warnWhenUnsavedChanges: true}}
-          // Registered resources for routing and navigation
-          resources={[
-            {
-              name: 'materials',
-              list: '/products',
-            },
-          ]}
-        >
-          <Routes>
-            <Route
-              element={
-                // App shell: header + sidebar with content via <Outlet />
-                <ThemedLayout Header={Header} Sider={SideBar}>
-                  <Outlet />
-                </ThemedLayout>
-              }
-            >
-              {/* Redirect root to the materials resource */}
-              <Route index element={<NavigateToResource resource="materials" />} />
-              {/* Resource page */}
-              <Route path="/dashboard" element={<DashboardPage />} />
-              <Route path="/products" element={<ProductsPage />} />
-              <Route path="/shipments" element={<ShipmentsPage />} />
-              <Route path="/reports" element={<ReportsPage />} />
-              <Route path="/settings" element={<SettingsPage />} />
-            </Route>
-          </Routes>
-          <UnsavedChangesNotifier />
-        </Refine>
+            notificationProvider={useNotificationProvider}
+            // Data fetching configuration
+            dataProvider={electronDataProvider}
+            // Router integration
+            routerProvider={routerProvider}
+            // Global i18n provider (translate/changeLocale/getLocale)
+            i18nProvider={i18nProvider}
+            options={{ disableTelemetry: true, warnWhenUnsavedChanges: true }}
+            // Registered resources for routing and navigation
+            resources={[
+              {
+                name: 'materials',
+                list: '/products',
+              },
+            ]}
+          >
+            <Routes>
+              <Route
+                element={
+                  // App shell: header + sidebar with content via <Outlet />
+                  <ThemedLayout Header={Header} Sider={SideBar}>
+                    <Outlet />
+                  </ThemedLayout>
+                }
+              >
+                {/* Redirect root to the materials resource */}
+                <Route index element={<NavigateToResource resource="materials" />} />
+                {/* Resource page */}
+                <Route path="/dashboard" element={<DashboardPage />} />
+                <Route path="/pos-terminal" element={<POSterminalPage />} />
+                <Route path="/products" element={<ProductsPage />} />
+                <Route path="/shipments" element={<ShipmentsPage />} />
+                <Route path="/reports" element={<ReportsPage />} />
+              </Route>
+            </Routes>
+            <UnsavedChangesNotifier />
+          </Refine>
         </RefineSnackbarProvider>
       </LocalizationProvider>
     </HashRouter>

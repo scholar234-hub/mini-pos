@@ -6,9 +6,9 @@ import {
   Checklist as ChecklistIcon,
   LocalShipping as LocalShippingIcon,
   BarChart as BarChartIcon,
-  Settings as SettingsIcon,
   Logout as LogoutIcon,
-  Store as StoreIcon
+  Store as StoreIcon,
+  PointOfSale as PointOfSaleIcon
 } from '@mui/icons-material'
 import { useTranslation } from '@refinedev/core'
 import { useNavigate, useLocation } from 'react-router-dom'
@@ -21,10 +21,10 @@ const Sidebar = (): React.ReactElement => {
   const location = useLocation()
   const navItems = [
     { text: t('sidebar.dashboard'), icon: DashboardIcon, active: true, path: '/dashboard' },
+    { text: t('sidebar.pos_terminal'), icon: PointOfSaleIcon, path: '/pos-terminal' },
     { text: t('sidebar.products'), icon: InventoryIcon, path: '/products' },
     { text: t('sidebar.shipments'), icon: LocalShippingIcon, path: '/shipments' },
-    { text: t('sidebar.reports'), icon: BarChartIcon, path: '/reports' },
-    { text: t('sidebar.settings'), icon: SettingsIcon, path: '/settings' }
+    { text: t('sidebar.reports'), icon: BarChartIcon, path: '/reports' }
   ]
 
   return (
@@ -65,10 +65,9 @@ const Sidebar = (): React.ReactElement => {
                 onClick={() => navigate(item.path)}
                 className={`
                   mx-1 mb-0.5 py-1 rounded-sm gap-1 px-1 justify-start
-                  ${
-                    isActive
-                      ? 'bg-blue-600 text-white hover:bg-blue-700'
-                      : 'text-gray-700 hover:bg-gray-100'
+                  ${isActive
+                    ? 'bg-blue-600 text-white hover:bg-blue-700'
+                    : 'text-gray-700 hover:bg-gray-100'
                   }
                 `}
               >

@@ -19,35 +19,55 @@ import { MaterialUpdateVariables } from '@renderer/types/trpc'
 import React from 'react'
 import { MaterialCategorySelect } from '../../components/MaterialCategorySelect'
 
+/**
+ * Props for the EditProduct component
+ * @property {BaseKey} id - The unique identifier of the product (material) to edit
+ */
 type EditProductProps = {
   id: BaseKey
 }
 
+/**
+ * EditProduct Component
+ * 
+ * A modal-based component for editing existing product details.
+ * It handles fetching the product data, managing the form state,
+ * and submitting updates including dynamic customer pricing markups.
+ */
 const EditProduct: React.FC<EditProductProps> = ({ id }) => {
   const t = useTranslate()
   const [open, setOpen] = React.useState(false)
-  const { query :{data: customerTypesData} } = useList({
+
+  // Fetch available customer types to generate pricing fields dynamically
+  const { query: { data: customerTypesData } } = useList({
     resource: 'customerType',
     queryOptions: {
-      enabled: open
+      enabled: open // Only fetch when the dialog is open
     }
   })
   const customerTypes = customerTypesData?.data || []
 
+  // Initialize the form with Refine's useForm hook for edit mode
+  // This handles fetching the existing record data automatically
   const {
     refineCore: { onFinish, query },
     register,
     handleSubmit,
-    setValue,
-    watch
+    watch,
+    reset,
+    getValues
   } = useForm<MaterialUpdateVariables & Record<string, any>>({
     refineCoreProps: {
       resource: 'materials',
       action: 'edit',
       id,
-      onMutationSuccess: () => {
-        setOpen(false)
+      queryOptions: {
+        enabled: open
       },
+      onMutationSuccess: () => {
+        setOpen(false) // Close dialog on successful update
+      },
+      invalidates: ['list', 'many', 'detail'],
       errorNotification: () => ({
         message: t('products.dialogs.edit.error'),
         description: t('products.dialogs.edit.error_desc'),
@@ -61,33 +81,88 @@ const EditProduct: React.FC<EditProductProps> = ({ id }) => {
     }
   })
 
+  // Get the existing data fetched by useForm
   const defaultValue = query?.data?.data
+
+  // Watch basePrice to calculate estimated prices in real-time
   const basePrice = watch('basePrice') || defaultValue?.basePrice || 0
 
+  /**
+   * Effect to populate form fields with existing data.
+   * Uses reset() to properly initialize all form fields at once.
+   * This includes mapping the nested 'pricing' array to flat form fields
+   * for each customer type (e.g., markup_CUSTOMER_TYPE_ID).
+   */
   React.useEffect(() => {
-    if (defaultValue && (defaultValue as any).pricing && customerTypes.length > 0) {
+    if (defaultValue && customerTypes.length > 0) {
+      const formValues: any = {
+        name: defaultValue.name,
+        unit: defaultValue.unit,
+        sku: defaultValue.sku ?? '',
+        categoryId: (defaultValue as any)?.categoryId ?? (defaultValue as any)?.category?.id ?? '',
+        basePrice: defaultValue.basePrice ?? 0,
+      }
+
+      // Add markup fields for each customer type
       customerTypes.forEach((ct: any) => {
-        const pricingEntry = (defaultValue as any).pricing.find((p: any) => p.customerTypeId === ct.id)
-        const fieldName = `markup_${ct.id}`
-        setValue(fieldName, pricingEntry?.markupPercentage ?? ct.defaultMarkup ?? 0)
+        const pricingEntry = (defaultValue as any).pricing?.find(
+          (p: any) => String(p.customerTypeId) === String(ct.id)
+        )
+        formValues[`markup_${ct.id}`] = pricingEntry?.markupPercentage ?? ct.defaultMarkup ?? 0
       })
+
+      reset(formValues) // Reset form with all values at once
     }
-  }, [defaultValue, customerTypes, setValue])
+  }, [defaultValue, customerTypes, reset])
 
+  /**
+   * Form submission handler
+   * Reconstructs the 'pricing' array from the flat form fields before sending to the API.
+   */
   const onFinishHandler = (data: any) => {
-    const pricing = customerTypes.map((ct: any) => ({
-      customerTypeId: ct.id,
-      markupPercentage: Number(data[`markup_${ct.id}`])
-    }))
+    // Merge data from handleSubmit with current form values to ensure we catch everything
+    // especially for dynamic fields which might be tricky with RHF sometimes
+    const formValues = { ...data, ...getValues() }
+    console.log('Form data submitted:', formValues)
 
-    onFinish({
-      ...data,
+    const pricing = customerTypes
+      .filter((ct: any) => ct.name !== 'INDIVIDUAL') // Filter out INDIVIDUAL
+      .map((ct: any) => {
+        const key = `markup_${ct.id}`
+        // Check both data object and formValues
+        const rawValue = formValues[key] !== undefined ? formValues[key] : data[key]
+        
+        // Safe number parsing
+        const markupPercentage = rawValue !== undefined && rawValue !== '' 
+          ? Number(rawValue) 
+          : 0
+
+        return {
+          customerTypeId: String(ct.id),
+          markupPercentage: isNaN(markupPercentage) ? 0 : markupPercentage
+        }
+      })
+
+    console.log('Pricing array to submit:', pricing)
+
+    const submitData = {
+      id: String(id),
+      name: data.name,
+      unit: data.unit,
+      sku: data.sku,
+      categoryId: data.categoryId,
+      basePrice: Number(data.basePrice) || 0,
       pricing
-    })
+    }
+
+    console.log('Final submit data:', submitData)
+
+    onFinish(submitData)
   }
 
   return (
     <>
+      {/* Trigger Button */}
       <Tooltip title={t("actions.edit")}>
         <span>
           <IconButton
@@ -104,6 +179,7 @@ const EditProduct: React.FC<EditProductProps> = ({ id }) => {
         </span>
       </Tooltip>
 
+      {/* Edit Dialog */}
       <Dialog
         open={open}
         onClose={() => setOpen(false)}
@@ -132,13 +208,13 @@ const EditProduct: React.FC<EditProductProps> = ({ id }) => {
             className="flex flex-col gap-4 mt-2"
             id="material-edit-form"
           >
+            {/* Basic Information Fields */}
             <TextField
               label={t('products.fields.name')}
               size="small"
               fullWidth
               variant="outlined"
               {...register('name')}
-              defaultValue={defaultValue?.name}
             />
 
             <div className="flex gap-2">
@@ -148,7 +224,6 @@ const EditProduct: React.FC<EditProductProps> = ({ id }) => {
                 fullWidth
                 variant="outlined"
                 {...register('unit')}
-                defaultValue={defaultValue?.unit}
               />
 
               <TextField
@@ -157,12 +232,10 @@ const EditProduct: React.FC<EditProductProps> = ({ id }) => {
                 fullWidth
                 variant="outlined"
                 {...register('sku')}
-                defaultValue={defaultValue?.sku ?? ''}
               />
             </div>
 
             <MaterialCategorySelect
-              defaultValue={(defaultValue as any)?.categoryId ?? (defaultValue as any)?.category?.id ?? ''}
               {...register('categoryId')}
             />
 
@@ -172,21 +245,25 @@ const EditProduct: React.FC<EditProductProps> = ({ id }) => {
               size="small"
               fullWidth
               variant="outlined"
-              {...register('basePrice', { valueAsNumber: true })}
+              {...register('basePrice')}
               defaultValue={defaultValue?.basePrice ?? 0}
               helperText="Base price for INDIVIDUAL customer"
             />
 
+            {/* Dynamic Customer Pricing Section */}
             {customerTypes.length > 0 && (
               <>
                 <Divider sx={{ my: 1 }} />
                 <Typography variant="subtitle2" color="text.secondary">
                   Customer Pricing (Markup %)
                 </Typography>
-                
+
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {customerTypes.map((ct: any) => {
+                    // Skip INDIVIDUAL type as it uses basePrice directly
                     if (ct.name === 'INDIVIDUAL') return null
+
+                    const markupValue = watch(`markup_${ct.id}`) || 0
 
                     return (
                       <div key={ct.id} className="flex flex-col gap-1">
@@ -196,13 +273,14 @@ const EditProduct: React.FC<EditProductProps> = ({ id }) => {
                           size="small"
                           fullWidth
                           variant="outlined"
-                          {...register(`markup_${ct.id}`, { valueAsNumber: true })}
+                          {...register(`markup_${ct.id}`)}
                           InputProps={{
                             endAdornment: <span className="text-gray-500 text-xs ml-1">%</span>
                           }}
                         />
+                        {/* Real-time price estimation display */}
                         <Typography variant="caption" color="text.secondary" sx={{ ml: 1 }}>
-                          Est: {Math.round(basePrice * (1 + (watch(`markup_${ct.id}`) || 0) / 100)).toLocaleString()}
+                          Est: {Math.round(basePrice * (1 + (markupValue / 100))).toLocaleString()}
                         </Typography>
                       </div>
                     )

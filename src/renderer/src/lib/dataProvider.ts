@@ -26,7 +26,9 @@ export const electronDataProvider: DataProvider = {
     filters,
     sorters
   }: GetListParams): Promise<GetListResponse<TData>> => {
-    const offset = (pagination?.currentPage! - 1) * pagination?.pageSize!;
+    const current = (pagination as any)?.current ?? (pagination as any)?.currentPage ?? 1;
+    const pageSize = pagination?.pageSize ?? 10;
+    const offset = (current - 1) * pageSize;
 
     let searchTerm : string | undefined;
     let categoryId : string | undefined;
@@ -53,7 +55,7 @@ export const electronDataProvider: DataProvider = {
         const response = await client.materials.list.query({
           pagination: {
             offset,
-            limit: pagination?.pageSize || 10,
+            limit: pageSize,
           },
           search : searchTerm,
           categoryId,

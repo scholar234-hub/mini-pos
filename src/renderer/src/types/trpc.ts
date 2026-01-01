@@ -6,4 +6,5 @@ export type MaterialRow = inferRouterOutputs<AppRouter>['materials']['list']['ma
 export type MaterialUpdateVariables = inferRouterInputs<AppRouter>['materials']['update']
 export type MaterialCreateManyVariables = inferRouterInputs<AppRouter>['materials']['createMany']
 export type MaterialCategoryVariables = inferRouterOutputs<AppRouter>['category']['create']
+export type CategoryRow = inferRouterOutputs<AppRouter>['category']['list']['categories'][number]
 export type CustomerTypeRow = inferRouterOutputs<AppRouter>['customerType']['list'][number]

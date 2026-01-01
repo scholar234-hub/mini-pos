@@ -1,7 +1,7 @@
 import React from 'react'
 import { TextField, MenuItem, TextFieldProps } from '@mui/material'
 import { useSelect } from '@refinedev/core'
-import { MaterialCategoryVariables } from '@renderer/types/trpc'
+import { CategoryRow } from '@renderer/types/trpc'
 
 export type MaterialCategorySelectProps = TextFieldProps & {
   showAll?: boolean
@@ -9,10 +9,10 @@ export type MaterialCategorySelectProps = TextFieldProps & {
 
 export const MaterialCategorySelect = React.forwardRef<HTMLDivElement, MaterialCategorySelectProps>((props, ref) => {
   const { showAll, placeholder, ...rest } = props
-  const { options = [] } = useSelect<MaterialCategoryVariables>({
+  const { options = [] } = useSelect<CategoryRow>({
     resource: 'material-category',
-    optionLabel: 'name',
-    optionValue: 'id'
+    optionLabel: (item) => item.name,
+    optionValue: (item) => item.id
   })
 
   return (
